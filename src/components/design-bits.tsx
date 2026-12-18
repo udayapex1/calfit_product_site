@@ -29,7 +29,7 @@ export function MarkBuild() {
     <div className="relative">
       <svg key={n} viewBox="0 0 100 100" role="img" aria-label="The Calfit mark: an open ring with a dot completing it" className="w-full overflow-visible">
         <g fill="none" stroke="#12121a" strokeOpacity=".28" strokeWidth=".35"><circle cx="50" cy="52" r="40.5" /><circle cx="50" cy="52" r="23.5" /><circle cx="50" cy="52" r="32" strokeDasharray="1.2 1.2" /><path d="M50 2v96M2 52h96M50 52 86 13" /></g>
-        <motion.path d="M78.3 46.5A32 32 0 1 1 53.5 21.2" transform="rotate(4 50 52)" fill="none" stroke="#12121a" strokeWidth="17" strokeLinecap="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.1, ease: [0.65, 0, 0.35, 1] }} />
+        <motion.path d="M78.3 46.5A32 32 0 1 1 53.5 21.2" transform="rotate(4 50 52)" fill="none" stroke="#12121a" strokeWidth="17" strokeLinecap="round" initial={{ pathLength: 0, pathSpacing: 2 }} animate={{ pathLength: 1, pathSpacing: 2 }} transition={{ duration: 1.1, ease: [0.65, 0, 0.35, 1] }} />
         <motion.circle cx="76" cy="24" r="13" fill="#fff" initial={{ y: -90 }} animate={{ y: 0 }} transition={{ type: 'spring', stiffness: 220, damping: 13, delay: 1 }} />
       </svg>
       <button type="button" onClick={() => setN(n + 1)} className={btn('light', true) + ' mt-4'}><RotateCcw size={16} />Replay</button>

@@ -64,7 +64,7 @@ export function Strength() {
       <div role="group" aria-label="Lift" className="flex flex-wrap gap-2">{(Object.keys(LIFTS) as (keyof typeof LIFTS)[]).map((l) => <button key={l} type="button" aria-pressed={l === lift} onClick={() => setLift(l)} className={pill(l === lift)}>{l}</button>)}</div>
       <p className="mt-5 text-lg"><strong className="text-4xl font-extrabold tracking-tight">{hi} kg</strong> estimated 1RM, up {hi - lo} kg</p>
       <svg viewBox="0 0 400 170" role="img" aria-label={`${lift}: ${lo} kg in week 1 to ${hi} kg in week 12`} className="mt-3 w-full overflow-visible">
-        <motion.polyline key={lift} points={pts.map((p) => p.join()).join(' ')} fill="none" stroke="#12121a" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ duration: 1.1, ease: 'easeOut' }} />
+        <motion.polyline key={lift} points={pts.map((p) => p.join()).join(' ')} fill="none" stroke="#12121a" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" initial={{ pathLength: 0, pathSpacing: 2 }} whileInView={{ pathLength: 1, pathSpacing: 2 }} viewport={{ once: true }} transition={{ duration: 1.1, ease: 'easeOut' }} />
         <circle cx={pts[11][0]} cy={pts[11][1]} r="10" fill="#ffe24a" stroke="#12121a" strokeWidth="5" />
       </svg>
     </Panel>

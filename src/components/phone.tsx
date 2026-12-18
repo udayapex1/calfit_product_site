@@ -38,18 +38,26 @@ export const SCREENS: Record<ScreenName, ReactNode> = {
   </>,
 }
 
-/** App screen inside a phone frame, 280 x 580. */
-export function Phone({ screen, children }: { screen: ScreenName; children?: ReactNode }) {
-  const active = { dashboard: 0, tracker: 1, feed: 0, board: 2 }[screen]
-  return (
-    <div role="img" aria-label={`Calfit ${screen} screen`} className="relative h-[580px] w-[280px] shrink-0 rounded-[46px] bg-ink p-[9px] text-left leading-normal text-ink shadow-2xl">
-      <div className="absolute left-1/2 top-[17px] z-10 h-6 w-20 -translate-x-1/2 rounded-full bg-ink" />
-      <div className="flex h-full flex-col overflow-hidden rounded-[38px] bg-app px-3 pt-12">
-        <div className="relative min-h-0 flex-1">{children ?? <div className="flex flex-col gap-2.5">{SCREENS[screen]}</div>}</div>
-        <div className="mb-2 mt-2 flex shrink-0 justify-between rounded-full bg-ink p-1.5">
-          {[House, Dumbbell, BarChart3, User].map((I, i) => <span key={i} className={`grid size-10 place-items-center rounded-full transition-colors duration-300 ${i === active ? 'bg-white text-ink' : 'text-white'}`}><I size={17} /></span>)}
-        </div>
-      </div>
+const ACTIVE: Record<ScreenName, number> = { dashboard: 0, tracker: 1, feed: 0, board: 2 }
+
+/** An app screen with its tab bar, without the phone around it. */
+export const AppBody = ({ screen, children }: { screen: ScreenName; children?: ReactNode }) => (
+  <div className="flex h-full flex-col bg-app px-3 pt-12">
+    <div className="relative min-h-0 flex-1">{children ?? <div className="flex flex-col gap-2.5">{SCREENS[screen]}</div>}</div>
+    <div className="mb-2 mt-2 flex shrink-0 justify-between rounded-full bg-ink p-1.5">
+      {[House, Dumbbell, BarChart3, User].map((I, i) => <span key={i} className={`grid size-10 place-items-center rounded-full transition-colors duration-300 ${i === ACTIVE[screen] ? 'bg-white text-ink' : 'text-white'}`}><I size={17} /></span>)}
     </div>
-  )
-}
+  </div>
+)
+
+/** Phone body, 280 x 580. The screen inside is 262 x 562. */
+export const PhoneFrame = ({ label, children }: { label: string; children: ReactNode }) => (
+  <div role="img" aria-label={label} className="relative h-[580px] w-[280px] shrink-0 rounded-[46px] bg-ink p-[9px] text-left leading-normal text-ink shadow-2xl">
+    <div className="absolute left-1/2 top-[17px] z-10 h-6 w-20 -translate-x-1/2 rounded-full bg-ink" />
+    <div className="relative h-full overflow-hidden rounded-[38px]">{children}</div>
+  </div>
+)
+
+export const Phone = ({ screen, children }: { screen: ScreenName; children?: ReactNode }) => (
+  <PhoneFrame label={`Calfit ${screen} screen`}><AppBody screen={screen}>{children}</AppBody></PhoneFrame>
+)

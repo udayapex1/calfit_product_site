@@ -1,6 +1,7 @@
 import { ArrowRight, Play } from 'lucide-react'
 import Link from 'next/link'
 import { Closing } from '@/components/closing'
+import { Download } from '@/components/download'
 import { FilmPlayer } from '@/components/film-player'
 import { Footer } from '@/components/footer'
 import { Header } from '@/components/header'
@@ -63,6 +64,7 @@ export default function Home() {
           </div>
           <PosterStrip />
         </section>
+        <Download />
         <Closing />
       </main>
       <Footer />

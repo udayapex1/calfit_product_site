@@ -6,6 +6,13 @@ export const site = {
   email: 'contact@callora.co.in',
 }
 
+/** Paste a store link into `url` when the app is live there. While it is empty, the site shows "Coming soon". */
+export const stores = [
+  { id: 'google', platform: 'Android', name: 'Google Play', by: '', url: '' }, // https://play.google.com/store/apps/details?id=...
+  { id: 'indus', platform: 'Android', name: 'Indus Appstore', by: 'by PhonePe', url: '' }, // https://www.indusappstore.com/...
+  { id: 'apple', platform: 'iPhone', name: 'App Store', by: '', url: '' }, // https://apps.apple.com/app/...
+] satisfies readonly { id: string; platform: string; name: string; by: string; url: string }[]
+
 /** Deep link into the interactive demo, e.g. demo('/workout'). */
 export const demo = (path = '/app') => `/demo.html#${path}`
 

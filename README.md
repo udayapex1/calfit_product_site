@@ -20,7 +20,7 @@ Product site for Calfit, built with Next.js (App Router), Tailwind CSS and Frame
 
 ## Before launch
 
-Set the real domain in `src/lib/site.ts`.
+In `src/lib/site.ts`, set the real domain and paste each store link into `stores`. A store with no link shows "Coming soon".
 
 ## Generated files
 

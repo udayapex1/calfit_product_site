@@ -8,6 +8,7 @@ export const Footer = () => (
       <p className="max-w-sm text-lg text-white/75">A social fitness app built around the gym you already train at.</p>
       <nav aria-label="Footer" className="flex flex-wrap gap-x-7 gap-y-1 text-lg font-bold">
         {nav.map(([href, label]) => <Link key={href} href={href} className="flex min-h-11 items-center underline-offset-4 hover:underline">{label}</Link>)}
+        <Link href="/#download" className="flex min-h-11 items-center underline-offset-4 hover:underline">Get the app</Link>
         <Link href="/terms" className="flex min-h-11 items-center underline-offset-4 hover:underline">Terms</Link>
         <a href={`mailto:${site.email}`} className="flex min-h-11 items-center underline-offset-4 hover:underline">Contact</a>
         <a href={demo()} className="flex min-h-11 items-center underline-offset-4 hover:underline">Live demo</a>
