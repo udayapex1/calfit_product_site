@@ -1,0 +1,82 @@
+import { ArrowRight, Check, MessageCircle, X } from 'lucide-react'
+import type { Metadata } from 'next'
+import { Shape } from '@/components/art'
+import { FeeBook, QrCheckIn } from '@/components/gym-widgets'
+import { Rise } from '@/components/motion'
+import { PageShell } from '@/components/page-shell'
+import { LinkBtn } from '@/components/ui'
+import { demo, gymWhatsapp } from '@/lib/site'
+
+export const metadata: Metadata = { title: 'For gyms', description: 'QR check-in, a fee book, member import and trainer plans. Calfit helps gyms run their day without the paper register.' }
+
+const H2 = 'display text-[clamp(2.75rem,6.5vw,6rem)]'
+const chat = gymWhatsapp && `https://wa.me/${gymWhatsapp}?text=${encodeURIComponent('Hi, I run a gym and would like a demo of Calfit.')}`
+const Action = () => chat
+  ? <LinkBtn href={chat}><MessageCircle size={19} />Book a demo on WhatsApp</LinkBtn>
+  : <LinkBtn href={demo('/gym')}>Try the gym dashboard<ArrowRight size={19} /></LinkBtn>
+const STEPS = [
+  ['Import your list', 'Bring in the names and phone numbers you already have.', 'bg-lemon'],
+  ['Add your trainers', 'Choose who gets access. They share workout and diet plans with members.', 'bg-rose'],
+  ['Put up the QR code', 'Members sign in with Google, scan at the door and start training.', 'bg-mint'],
+] as const
+const SEES = ['Names of your members', 'Check-ins at your gym', 'Fees and payments you record', 'Plans your trainers share']
+const NOT = ['What members do at other gyms', 'Where members are', 'Their Google password']
+
+export default function Gyms() {
+  return (
+    <PageShell bg="bg-sun">
+      <section className="relative overflow-hidden bg-sun pb-20 pt-14 lg:pb-28 lg:pt-24">
+        <div aria-hidden="true" className="absolute -right-16 top-8 max-lg:hidden"><Shape kind="dumbbell" color="slate" size={520} rotate={-24} /></div>
+        <div aria-hidden="true" className="absolute bottom-10 right-[26rem] max-lg:hidden"><Shape kind="ring" color="yellow" size={170} /></div>
+        <div className="wrap relative">
+          <h1 className="display max-w-[9ch] text-[clamp(3.25rem,9vw,8.5rem)]">Put the paper register away.</h1>
+          <p className="mt-7 max-w-[40ch] text-xl leading-relaxed">Check-ins, fees, members and trainer plans in one app that your members carry too.</p>
+          <div className="mt-9 flex flex-wrap gap-3"><Action /><LinkBtn variant="light" href="#fees">See how it works</LinkBtn></div>
+        </div>
+      </section>
+
+      <section id="fees" className="bg-app py-20 lg:py-28">
+        <div className="wrap grid items-center gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
+          <div>
+            <h2 className={H2}>Know who hasn’t paid.</h2>
+            <p className="mt-6 max-w-[42ch] text-xl leading-relaxed">Record each payment when you receive it. Members see their own fees, so there is less to argue about at the desk. Try it: mark someone paid.</p>
+            <p className="mt-5 max-w-[42ch] text-lg text-mute">Money still goes straight to you. Calfit keeps the record and does not take payments.</p>
+          </div>
+          <FeeBook />
+        </div>
+      </section>
+
+      <section className="overflow-hidden bg-lav py-20 lg:py-28">
+        <div className="wrap grid items-center gap-12 lg:grid-cols-2">
+          <QrCheckIn />
+          <div className="max-lg:order-first">
+            <h2 className={H2}>One scan at the door.</h2>
+            <p className="mt-6 max-w-[42ch] text-xl leading-relaxed">Members scan the code at your gym. Their phone confirms they are actually there, so nobody checks in from the sofa.</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-app py-20 lg:py-28">
+        <div className="wrap">
+          <h2 className={`${H2} mb-12 max-w-[12ch]`}>Set up from the list you have.</h2>
+          <ol className="grid gap-5 lg:grid-cols-3">{STEPS.map(([t, d, c], i) => <li key={t}><Rise delay={i * 0.08} className={`flex h-full min-h-72 flex-col justify-between rounded-[40px] p-8 ${c}`}><span aria-hidden="true" className="display text-8xl">{i + 1}</span><div><h3 className="text-3xl font-extrabold tracking-tight">{t}</h3><p className="mt-2 text-lg leading-relaxed">{d}</p></div></Rise></li>)}</ol>
+          <p className="mt-6 max-w-[60ch] text-mute">Only add people who are, or want to be, members or staff of your gym.</p>
+        </div>
+      </section>
+
+      <section className="bg-sky py-20 lg:py-28">
+        <div className="wrap">
+          <h2 className={`${H2} mb-12 max-w-[13ch]`}>Members trust it because it has limits.</h2>
+          <div className="grid gap-5 lg:grid-cols-2">
+            <div className="rounded-[40px] bg-white p-8 sm:p-10"><h3 className="text-2xl font-extrabold">Your gym sees</h3><ul className="mt-5 space-y-4 text-xl">{SEES.map((x) => <li key={x} className="flex items-center gap-4"><span className="grid size-9 shrink-0 place-items-center rounded-full bg-mint"><Check size={19} strokeWidth={3} aria-hidden="true" /></span>{x}</li>)}</ul></div>
+            <div className="rounded-[40px] bg-ink p-8 text-white sm:p-10"><h3 className="text-2xl font-extrabold">Your gym never sees</h3><ul className="mt-5 space-y-4 text-xl">{NOT.map((x) => <li key={x} className="flex items-center gap-4"><span className="grid size-9 shrink-0 place-items-center rounded-full bg-white/15"><X size={19} strokeWidth={3} aria-hidden="true" /></span>{x}</li>)}</ul></div>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-lemon py-24 text-center lg:py-32">
+        <div className="wrap"><h2 className="display mx-auto max-w-[12ch] text-[clamp(3.25rem,8vw,7.5rem)]">Open tomorrow without the register.</h2><div className="mt-10 flex justify-center"><Action /></div></div>
+      </section>
+    </PageShell>
+  )
+}

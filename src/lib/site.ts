@@ -6,6 +6,9 @@ export const site = {
   email: 'contact@callora.co.in',
 }
 
+/** WhatsApp number for gym enquiries: country code and digits only, e.g. '919876543210'. While empty, the buttons open the gym demo. */
+export const gymWhatsapp: string = ''
+
 /** Paste a store link into `url` when the app is live there. While it is empty, the site shows "Coming soon". */
 export const stores = [
   { id: 'google', platform: 'Android', name: 'Google Play', by: '', url: '' }, // https://play.google.com/store/apps/details?id=...
@@ -17,6 +20,7 @@ export const stores = [
 export const demo = (path = '/app') => `/demo.html#${path}`
 
 export const nav = [
+  ['/gyms', 'For gyms'],
   ['/features', 'Features'],
   ['/design', 'Design'],
   ['/privacy', 'Privacy'],

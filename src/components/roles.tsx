@@ -1,4 +1,5 @@
 import { ArrowRight } from 'lucide-react'
+import Link from 'next/link'
 import { demo } from '@/lib/site'
 import { byId } from '@/lib/data'
 import { Avatar } from './art'
@@ -33,7 +34,7 @@ export const Roles = () => (
       <div className="lg:order-2">
         <h3 className="display text-[clamp(2.25rem,4.5vw,4rem)]">For gyms: a floor you can read.</h3>
         <p className="mt-5 max-w-[44ch] text-xl leading-relaxed text-white/80">Check-ins by the hour, who is in right now and which club challenge is pulling people back.</p>
-        <div className="mt-8"><LinkBtn variant="lemon" href={demo('/gym')}>Open the gym dashboard<ArrowRight size={19} /></LinkBtn></div>
+        <div className="mt-8"><LinkBtn variant="lemon" href={demo('/gym')}>Open the gym dashboard<ArrowRight size={19} /></LinkBtn><Link href="/gyms" className="mt-5 flex min-h-11 w-fit items-center font-extrabold underline decoration-2 underline-offset-8">Fees, check-in and setup for gyms</Link></div>
       </div>
       <div className="rounded-[36px] bg-white/8 p-6 sm:p-8"><p className="mb-5 text-xl font-extrabold">Check-ins by hour</p><HourBars /></div>
     </Rise>
