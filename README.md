@@ -25,5 +25,6 @@ Set the real domain in `src/lib/site.ts`.
 ## Generated files
 
 - `npm run demo` recreates `public/demo.html` from `../ONE-CLUB-for-developer`, replacing the old brand name.
+- `npm run music` recreates the original soundtrack. It needs Python with numpy, and ffmpeg.
 - `npm run film` re-renders `public/film/calfit-film.mp4` and its poster from `src/components/film.tsx`. It needs Chrome, ffmpeg and a running site. Set `CHROME` or `SITE` if yours differ from the defaults.
 # calfit_product_site

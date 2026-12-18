@@ -8,6 +8,7 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "demo": "node scripts/build-demo.mjs",
+    "music": "python3 scripts/make-music.py",
     "film": "node scripts/render-film.mjs"
   },
   "dependencies": {

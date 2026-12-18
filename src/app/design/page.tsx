@@ -63,7 +63,7 @@ export default function Design() {
       <section className="on-ink bg-ink py-20 text-white lg:py-28">
         <div className="wrap">
           <div className="mb-12 grid items-end gap-6 lg:grid-cols-[1.4fr_1fr]"><h2 className={H2}>Things land. They don’t fade.</h2><div><p className="max-w-[42ch] text-xl leading-relaxed text-white/80">Motion has weight: objects drop, settle and stop. With reduced motion switched on, you get the finished frame.</p><LinkBtn variant="lemon" sm href="/film/calfit-film.mp4" download className="mt-5"><Download size={17} />Download the film (MP4)</LinkBtn></div></div>
-          <video controls preload="none" playsInline poster="/film/poster.jpg" width={1920} height={1080} aria-label="Calfit brand film, 20 seconds, no sound" className="h-auto w-full rounded-[clamp(20px,3vw,44px)]"><source src="/film/calfit-film.mp4" type="video/mp4" /></video>
+          <video controls loop preload="none" playsInline poster="/film/poster.jpg" width={1920} height={1080} aria-label="Calfit brand film, 22 seconds, with instrumental music" className="h-auto w-full rounded-[clamp(20px,3vw,44px)]"><source src="/film/calfit-film.mp4" type="video/mp4" /></video>
         </div>
       </section>
 
