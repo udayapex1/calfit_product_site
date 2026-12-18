@@ -8,6 +8,7 @@ Product site for Calfit, built with Next.js (App Router), Tailwind CSS and Frame
 | `/features` | Working versions of the main app features |
 | `/design` | Logo, palette, type, shapes, screens, motion and posters |
 | `/privacy` | Privacy policy |
+| `/terms` | Terms of service |
 | `/demo.html` | The interactive product demo, rebranded |
 | `/film` | Bare stage used to render the film (not indexed) |
 
@@ -19,7 +20,7 @@ Product site for Calfit, built with Next.js (App Router), Tailwind CSS and Frame
 
 ## Before launch
 
-Fill in the `TODO` values in `src/lib/site.ts` (domain, company name, address, privacy email, minimum age) and have the privacy policy reviewed by a lawyer.
+Set the real domain in `src/lib/site.ts`.
 
 ## Generated files
 

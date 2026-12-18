@@ -1,48 +1,87 @@
 import type { Metadata } from 'next'
-import type { ReactNode } from 'react'
-import { PageShell } from '@/components/page-shell'
-import { site } from '@/lib/site'
+import { Legal, type Section } from '@/components/legal'
 
-export const metadata: Metadata = { title: 'Privacy policy', description: 'What Calfit collects, why, who sees it and how to change or delete it.' }
+export const metadata: Metadata = { title: 'Privacy Policy', description: 'What information the CALFIT app collects, why, and what you can do about it.' }
 
-const mail = <a href={`mailto:${site.privacyEmail}`} className="font-bold underline underline-offset-4">{site.privacyEmail}</a>
-const DATA: [string, string, string][] = [
-  ['Account', 'Name, email address', 'To create your account and sign you in'],
-  ['Profile', 'Bio, goal, home gym, people you follow', 'To show your profile and connect you with your gym'],
-  ['Training', 'Workouts, sets, weights, personal records, class bookings, estimated calories', 'To keep your history and work out streaks, volume and your Calfit Score'],
-  ['Community', 'Posts, photos, comments, likes and messages', 'To deliver them to the people you share them with'],
-  ['Check-ins', 'The gym you checked in to and the time. We do not track your location in the background', 'To show who is training and give the gym its busy hours'],
-  ['Settings', 'Units, visibility and notification choices', 'To respect what you chose'],
-]
-const SECTIONS: [id: string, title: string, body: ReactNode][] = [
-  ['scope', 'What this policy covers', <><p>This policy explains how {site.legalName} (“we”) handles personal information on this website, in the interactive demo and in the Calfit app. {site.legalName} is responsible for that information. Our address is {site.address}.</p></>],
-  ['website', 'This website and the demo', <><p>This website sets no cookies, runs no analytics or advertising trackers and has no forms that send us information. Fonts are served from the site itself. Like any website, our hosting provider may keep short-lived technical logs, such as IP addresses, to keep the service secure.</p><p>The demo runs inside your browser with fictional people and gyms. Anything you type or upload in it is saved only in your browser’s local storage and is not sent to us. To remove it, choose “Reset demo data” in the demo’s Settings or clear this site’s data in your browser.</p></>],
-  ['collect', 'What the app collects, and why', <><p>When you use a Calfit account, we collect only what the features need.</p>
-    <div className="overflow-x-auto" tabIndex={0} role="group" aria-label="Table of collected data"><table className="w-full min-w-[560px] border-collapse text-left text-base"><thead><tr className="border-b-2 border-ink"><th scope="col" className="py-3 pr-4">Type</th><th scope="col" className="py-3 pr-4">What it includes</th><th scope="col" className="py-3">Why we use it</th></tr></thead><tbody>{DATA.map(([a, b, c]) => <tr key={a} className="border-b border-line align-top"><th scope="row" className="py-4 pr-4 font-extrabold">{a}</th><td className="py-4 pr-4">{b}</td><td className="py-4">{c}</td></tr>)}</tbody></table></div>
-    <p>Training records can say something about your health. We use them to run the features you see, not for advertising, and where the law requires your consent we ask for it first.</p></>],
-  ['see', 'Who can see it', <><ul><li><strong>Other members</strong> see your profile, posts and check-ins. If you switch off “Public profile”, members outside your gym cannot find you.</li><li><strong>Leaderboards</strong> show your name and score unless you switch off “Show me on leaderboards”.</li><li><strong>Your trainer</strong> sees your plan, how much of it you completed, your strength progress and your latest session.</li><li><strong>Your gym</strong> sees its members, their check-ins and overall engagement.</li><li><strong>Private messages</strong> are shown only to the people in the conversation. We may access one if it is reported to us or the law requires it.</li></ul></>],
-  ['share', 'Who we share it with', <><p>We do not sell personal information. We share it only with companies that run parts of the service for us, such as hosting and email delivery, under contracts that limit what they may do with it; with authorities when the law requires it; and with a new owner if the business is sold, in which case we will tell you first.</p><p>Some of these companies may be in other countries. When information crosses borders, we use the safeguards the law requires.</p></>],
-  ['keep', 'How long we keep it', <><p>We keep your information while your account is open. When you delete your account, we delete or anonymise it, except for records we must keep by law. Copies in backups are removed as those backups expire.</p></>],
-  ['rights', 'Your choices and rights', <><p>In Settings you can edit your profile, hide from leaderboards, limit who finds you and turn off push notifications or the weekly email.</p><p>You can also ask us for a copy of your information, or ask us to correct it, delete it, or stop using it in a particular way. Where we rely on your consent, you can withdraw it at any time. Write to {mail}. If you are unhappy with our answer, you can complain to your local data protection authority.</p></>],
-  ['safe', 'How we protect it', <><p>We encrypt information in transit and limit staff access to those who need it. No system is perfectly secure. If a breach puts you at risk, we will tell you and the authorities as the law requires.</p></>],
-  ['children', 'Age limit', <><p>Calfit is for people aged {site.minAge} and over. If you believe someone younger has an account, tell us and we will remove it.</p></>],
-  ['changes', 'Changes and contact', <><p>If we change this policy in a way that matters, we will tell you in the app or by email before it takes effect. The date at the top always shows the latest version.</p><p>Questions? Write to {mail}.</p></>],
+const SECTIONS: Section[] = [
+  ['information-we-collect', '1. Information we collect', <>
+<ul>
+  <li><strong>Google account:</strong> when you sign in with Google we receive your name, email address and a Google account ID. We do not receive your Google password.</li>
+  <li><strong>Profile:</strong> the name, username and date of birth you enter. We use your date of birth to check your age.</li>
+  <li><strong>Phone number (optional):</strong> if you choose to add and verify one, so your gym can find your membership.</li>
+  <li><strong>Gym activity:</strong> the gyms you join and your role there (member, trainer or owner), check-ins, membership fees and payments recorded by your gym, and workout and diet plans your trainer shares with you.</li>
+  <li><strong>Check-in location:</strong> when you check in, the app reads your phone's location once to confirm you are near the gym. We keep only the distance from the gym, not your coordinates. The app does not track your location in the background.</li>
+  <li><strong>Camera:</strong> used only to scan the gym's check-in QR code. We do not take or store photos.</li>
+  <li><strong>Device and sign-in data:</strong> your device name and type, IP address, and the times you sign in. We use them to keep your account secure.</li>
+  <li><strong>Notifications:</strong> if you turn on notifications, a push token for your phone so we can send gym updates and reminders.</li>
+</ul>
+</>],
+  ['information-gym-owners-add', '2. Information gym owners add', <>
+<p>A gym owner can add members to their gym, for example by importing a list of names and phone numbers, and can record fees and payments. The gym is responsible for the information it adds and for having a reason to add it. If a gym added you and you want that information removed, ask the gym or write to us.</p>
+</>],
+  ['how-we-use-your-information', '3. How we use your information', <>
+<ul>
+  <li>To create and run your account and sign you in.</li>
+  <li>To let you check in, see your fees and receive plans from your gym.</li>
+  <li>To let your gym's owner and trainers see the information they need to run the gym, such as your name, check-ins and fees.</li>
+  <li>To send notifications and reminders you have turned on.</li>
+  <li>To keep CALFIT secure and to prevent misuse.</li>
+  <li>To meet legal obligations.</li>
+</ul>
+<p>We do not sell your personal data, and we do not use it for advertising.</p>
+</>],
+  ['who-can-see-your-information', '4. Who can see your information', <>
+<ul>
+  <li><strong>Your gym:</strong> the owner and trainers of a gym you join can see your name, check-ins, fees and plans at that gym. They cannot see your activity at other gyms.</li>
+  <li><strong>Service providers</strong> who help us run CALFIT, only for that purpose:
+    <ul>
+      <li>Google, for sign-in.</li>
+      <li>Render, for our servers and database.</li>
+      <li>Expo, for push notifications.</li>
+      <li>An SMS provider, for phone verification codes, when that feature is on.</li>
+    </ul>
+  </li>
+  <li><strong>The law:</strong> we may share information if the law requires it, or to protect the safety of our users.</li>
+</ul>
+<p>Our servers may be located outside India. We take reasonable steps to keep your data protected wherever it is stored.</p>
+</>],
+  ['how-long-we-keep-it', '5. How long we keep it', <>
+<p>We keep your information while your account is active. If you delete your account, we delete or anonymise your personal data within 30 days. We may keep some records longer where the law requires it, for example payment records, or where we need them to resolve a dispute.</p>
+</>],
+  ['your-rights', '6. Your rights', <>
+<p>Under India's Digital Personal Data Protection Act, 2023, you can:</p>
+<ul>
+  <li>ask for a summary of the personal data we hold about you;</li>
+  <li>correct or update it (most of it you can edit in the app);</li>
+  <li>ask us to delete your account and data;</li>
+  <li>withdraw consent, for example by turning off notifications or removing your phone number;</li>
+  <li>raise a complaint with us, and if you are not satisfied, with the Data Protection Board of India.</li>
+</ul>
+<p>To do any of this, email <a href="mailto:contact@callora.co.in">contact@callora.co.in</a> from the email address you sign in with. We reply within 30 days.</p>
+</>],
+  ['deleting-your-account', '7. Deleting your account', <>
+<p>To delete your account and data, email <a href="mailto:contact@callora.co.in?subject=Delete%20my%20CALFIT%20account">contact@callora.co.in</a> with the subject "Delete my CALFIT account", from the email address you sign in with. You can also remove the app's access in your Google account settings at any time.</p>
+</>],
+  ['age', '8. Age', <>
+<p>CALFIT is currently for people aged 18 and over. We do not knowingly collect data from anyone younger. If you believe a child has signed up, write to us and we will delete the account.</p>
+</>],
+  ['security', '9. Security', <>
+<p>We use encrypted connections (HTTPS), store sign-in tokens and verification codes only as secure hashes, and limit who can access data. No system is perfectly secure, but we work to protect your information and will tell you if a breach affects you, as the law requires.</p>
+</>],
+  ['changes-to-this-policy', '10. Changes to this policy', <>
+<p>If we change this policy, we update the date at the top. If a change is important, we will tell you in the app before it applies.</p>
+</>],
+  ['contact-and-grievances', '11. Contact and grievances', <>
+<p>Callora, India<br />Email: <a href="mailto:contact@callora.co.in">contact@callora.co.in</a></p>
+</>],
 ]
 
 export default function Privacy() {
-  return (
-    <PageShell bg="bg-mint">
-      <section className="bg-mint pb-16 pt-14 lg:pb-20 lg:pt-20">
-        <div className="wrap">
-          <h1 className="display text-[clamp(3.25rem,9vw,8rem)]">Privacy policy</h1>
-          <p className="mt-5 text-xl font-bold">Last updated {site.policyUpdated}</p>
-          <div className="mt-10 max-w-3xl rounded-[36px] bg-white p-7 sm:p-9"><h2 className="text-2xl font-extrabold tracking-tight">The short version</h2><ul className="mt-4 list-disc space-y-2.5 pl-5 text-lg leading-relaxed marker:text-ink"><li>This website has no cookies and no trackers.</li><li>What you enter in the demo never leaves your browser.</li><li>The app collects what its features need. We do not sell it.</li><li>You can hide from leaderboards and from members outside your gym.</li></ul></div>
-        </div>
-      </section>
-      <div className="wrap grid gap-12 py-16 lg:grid-cols-[280px_1fr] lg:gap-20 lg:py-24">
-        <nav aria-label="On this page" className="h-fit lg:sticky lg:top-28"><ol>{SECTIONS.map(([id, title]) => <li key={id}><a href={`#${id}`} className="flex min-h-11 items-center font-bold text-mute underline-offset-4 hover:text-ink hover:underline">{title}</a></li>)}</ol></nav>
-        <div className="min-w-0 max-w-[70ch] space-y-14">{SECTIONS.map(([id, title, body]) => <section key={id} id={id}><h2 className="text-3xl font-extrabold tracking-tight">{title}</h2><div className="mt-4 space-y-4 text-lg leading-relaxed [&_li]:pl-1 [&_ul]:list-disc [&_ul]:space-y-3 [&_ul]:pl-5">{body}</div></section>)}</div>
-      </div>
-    </PageShell>
-  )
+  return <Legal bg="bg-mint" title="Privacy Policy" date="Last updated: 19 December 2026" sections={SECTIONS} intro={<>
+<p>This policy explains what information the CALFIT app ("CALFIT", "we", "us") collects, why, and what you can do about it. CALFIT is operated by Callora, India. If anything here is unclear, write to <a href="mailto:contact@callora.co.in">contact@callora.co.in</a>.</p>
+
+<div className="box">
+<p><strong>In short:</strong> you sign in with Google. We keep your name, email, date of birth and the gym records that come from using the app. We use your location only at the moment you check in, to confirm you are at the gym, and we do not store where you were. We do not sell your data and we do not show ads.</p>
+</div>
+</>} />
 }

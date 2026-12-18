@@ -2,11 +2,8 @@
 export const site = {
   name: 'Calfit',
   url: 'https://example.com', // TODO before launch: your real domain
-  legalName: 'Calfit', // TODO before launch: registered company name
-  address: '[registered address]', // TODO before launch
-  privacyEmail: 'privacy@example.com', // TODO before launch: a monitored inbox
-  minAge: 16, // TODO before launch: confirm for the countries you serve
-  policyUpdated: '19 December 2026',
+  legalName: 'Callora',
+  email: 'contact@callora.co.in',
 }
 
 /** Deep link into the interactive demo, e.g. demo('/workout'). */
