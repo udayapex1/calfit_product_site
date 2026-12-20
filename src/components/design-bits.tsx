@@ -2,6 +2,7 @@
 import { motion } from 'framer-motion'
 import { RotateCcw } from 'lucide-react'
 import { useState } from 'react'
+import { LogoPlay } from './logo'
 import { btn } from './ui'
 
 const COLORS = [['Ink', '#12121A', 2.4, true], ['Lavender', '#B7A0FB', 2], ['Sun', '#FFBD59', 1.5], ['Sky', '#A9CAFF', 1.5], ['Rose', '#FFA8F5', 1.2], ['Lemon', '#FFE24A', 1.2], ['Mint', '#B5EBC3', 0.9], ['Cloud', '#F5F5F3', 0.9]] as const
@@ -33,6 +34,19 @@ export function MarkBuild() {
         <motion.circle cx="76" cy="24" r="13" fill="#fff" initial={{ y: -90 }} animate={{ y: 0 }} transition={{ type: 'spring', stiffness: 220, damping: 13, delay: 1 }} />
       </svg>
       <button type="button" onClick={() => setN(n + 1)} className={btn('light', true) + ' mt-4'}><RotateCcw size={16} />Replay</button>
+    </div>
+  )
+}
+
+/** The logo animation, played when it scrolls into view and again on request. */
+export function LogoStage() {
+  const [n, setN] = useState(0)
+  return (
+    <div className="relative grid min-h-80 place-items-center overflow-hidden rounded-[36px] bg-page">
+      <motion.div className="grid min-h-48 place-items-center" onViewportEnter={() => setN((x) => x || 1)} viewport={{ once: true, amount: 0.8 }}>
+        <div key={n} className={n ? '' : 'invisible'}><LogoPlay size="clamp(3.25rem, 8vw, 6rem)" dot="#ffffff" /></div>
+      </motion.div>
+      <button type="button" onClick={() => setN(n + 1)} className={btn('light', true) + ' absolute bottom-4 right-4'}><RotateCcw size={16} />Replay</button>
     </div>
   )
 }

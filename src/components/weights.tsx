@@ -26,9 +26,11 @@ export function Weights() {
     const box = root.current!
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches
     let W = 0, H = 0, raf = 0, last = 0, calm = 0, visible = true
+    let ready = true // false while the opening logo animation covers the hero
     let walls: { l: number; t: number; r: number; b: number }[] = []
 
     const measure = () => {
+      if (!els.current[0]) return // a last resize can arrive while the page is being left
       const b = box.getBoundingClientRect()
       const before = W
       W = b.width; H = b.height
@@ -101,10 +103,13 @@ export function Weights() {
       raf = calm < 50 && visible ? requestAnimationFrame(tick) : 0
     }
     wake.current = () => {
+      if (!ready) return
       calm = 0
       if (still) { for (let n = 0; n < 1600; n++) step(1 / 240); paint(); return }
       if (!raf && visible) { last = performance.now(); raf = requestAnimationFrame(tick) }
     }
+    const intro = document.querySelector('.splash')?.getAnimations()[0]
+    if (intro) { ready = false; const go = () => { ready = true; wake.current() }; intro.finished.then(go, go) }
     const sized = new ResizeObserver(() => { measure(); wake.current() })
     sized.observe(box)
     const seen = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) wake.current() })
@@ -117,7 +122,7 @@ export function Weights() {
     const drop = () => { grab.current = null }
     window.addEventListener('pointermove', move); window.addEventListener('pointerup', drop); window.addEventListener('pointercancel', drop)
     return () => {
-      cancelAnimationFrame(raf); sized.disconnect(); seen.disconnect()
+      wake.current = () => {}; cancelAnimationFrame(raf); sized.disconnect(); seen.disconnect()
       window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', drop); window.removeEventListener('pointercancel', drop)
     }
   }, [])

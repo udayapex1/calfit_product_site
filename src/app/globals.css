@@ -41,6 +41,46 @@
   *, ::before, ::after { animation: none !important; transition: none !important; }
 }
 
+/*
+ * Logo motion. Base styles are always the finished logo and keyframes only say where it starts,
+ * so with reduced motion (rule above) people simply see the logo. Origin 50 52 is the ring's centre.
+ */
+.logo-turn { transform-origin: 50px 52px; }
+.logo-play .logo-line, .logo-loop .logo-line { stroke-dasharray: 1 2; }
+
+/* play: dot swings in, ring draws behind it, icon shifts left, "cal" slides out, f-i-t land */
+.logo-play .logo-turn { animation: logo-swing 1.2s cubic-bezier(.3, 0, .15, 1) both; }
+.logo-play .logo-dot { animation: logo-dot 1.35s linear both; }
+.logo-play .logo-line { animation: logo-draw .95s cubic-bezier(.5, 0, .2, 1) .22s both; }
+.logo-play .logo-mark { position: relative; z-index: 1; animation: logo-shift .6s cubic-bezier(.65, 0, .2, 1) 1.3s both; }
+.logo-word { clip-path: inset(-.2em -.1em -.1em -.34em); }
+.logo-word > span { display: inline-block; animation: logo-land .42s cubic-bezier(.3, 1.4, .5, 1) both; }
+.logo-word > :nth-child(1) { animation: logo-slide .5s cubic-bezier(.2, .8, .2, 1) 1.58s both; }
+.logo-word > :nth-child(2) { animation-delay: 1.78s; }
+.logo-word > :nth-child(3) { animation-delay: 1.86s; }
+.logo-word > :nth-child(4) { animation-delay: 1.94s; }
+@keyframes logo-swing { from { transform: rotate(-200deg); } }
+@keyframes logo-dot { from { r: 0; } 22%, 82% { r: 13px; } 91% { r: 15.5px; } }
+@keyframes logo-draw { from { stroke-dashoffset: -1; opacity: 0; } 1% { opacity: 1; } }
+@keyframes logo-shift { from { transform: translateX(1.17em) scale(1.8); } }
+@keyframes logo-slide { from { transform: translateX(-140%); } }
+@keyframes logo-land { from { transform: translateY(125%); } }
+
+/* loop: the same ring, winding up and letting go */
+.logo-loop .logo-turn { animation: logo-spin 1.5s cubic-bezier(.6, .1, .3, .95) infinite; }
+.logo-loop .logo-line { animation: logo-breathe 1.5s ease-in-out infinite; }
+@keyframes logo-spin { to { transform: rotate(360deg); } }
+@keyframes logo-breathe { 50% { stroke-dashoffset: -.72; } }
+@media (hover: hover) { .logo-hover:hover .logo-turn { animation: logo-spin .9s cubic-bezier(.5, 0, .15, 1); } }
+
+/* opening screen: hidden by default, and only its own animation makes it visible */
+.splash { visibility: hidden; animation: splash 2.95s backwards; }
+[data-intro='done'] .splash { display: none; }
+@keyframes splash { from, 84% { visibility: visible; transform: none; animation-timing-function: cubic-bezier(.7, 0, .2, 1); } to { visibility: visible; transform: translateY(-101%); } }
+/* the page-change loader waits a beat, so quick changes do not flash */
+.late { animation: late .2s both; }
+@keyframes late { from, 99% { visibility: hidden; } }
+
 /* long-form legal text */
 @layer components {
   .legal { line-height: 1.65; }

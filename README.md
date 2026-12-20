@@ -20,6 +20,10 @@ Product site for Calfit, built with Next.js (App Router), Tailwind CSS and Frame
     npm run dev        # http://localhost:3000
     npm run build && npm start
 
+## Animated logo
+
+`LogoPlay` (in `src/components/logo.tsx`) builds the logo once, `Loader` loops the mark while something loads. The motion is CSS in `globals.css`. The opening screen in `src/components/splash.tsx` plays once per browser session; a click or key skips it, and it never shows with reduced motion on.
+
 ## Before launch
 
 In `src/lib/site.ts`, set the real domain, add a WhatsApp number for gym enquiries and paste each store link into `stores`. A store with no link shows "Coming soon".

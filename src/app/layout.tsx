@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import localFont from 'next/font/local'
 import type { ReactNode } from 'react'
 import { Motion } from '@/components/motion'
+import { Splash } from '@/components/splash'
 import { site } from '@/lib/site'
 import './globals.css'
 
@@ -19,8 +20,8 @@ export const viewport: Viewport = { themeColor: '#e4dcfb' }
 
 export default function Layout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={urbanist.variable} data-scroll-behavior="smooth">
-      <body><Motion>{children}</Motion></body>
+    <html lang="en" className={urbanist.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
+      <body><Splash /><Motion>{children}</Motion></body>
     </html>
   )
 }

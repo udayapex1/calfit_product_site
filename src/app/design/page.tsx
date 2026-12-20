@@ -1,7 +1,7 @@
 import { Download } from 'lucide-react'
 import type { Metadata } from 'next'
 import { Shape, type Kind } from '@/components/art'
-import { MarkBuild, Palette } from '@/components/design-bits'
+import { LogoStage, MarkBuild, Palette } from '@/components/design-bits'
 import { AppIcon, Emblem, Logo } from '@/components/logo'
 import { PageShell } from '@/components/page-shell'
 import { Phone } from '@/components/phone'
@@ -28,6 +28,7 @@ export default function Design() {
 
       <section className="py-20 lg:py-28">
         <div className="wrap">
+          <div className="mb-5"><LogoStage /></div>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             <div className="grid min-h-64 place-items-center rounded-[36px] bg-white sm:col-span-2"><Logo size={72} /></div>
             <div className="grid min-h-64 place-items-center rounded-[36px] bg-ink"><Emblem size={200} /></div>
