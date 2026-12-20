@@ -81,6 +81,55 @@
 .late { animation: late .2s both; }
 @keyframes late { from, 99% { visibility: hidden; } }
 
+/*
+ * Home-screen widgets demo. --u is 1/320 of the streak card's width, so the cards keep their proportions at any size.
+ * Everything is positioned inside fixed-ratio cards and only opacity, transform and colour move: no layout shift.
+ */
+.hw { container-type: inline-size; display: grid; grid-template-columns: 1fr 1fr; column-gap: 5%; line-height: 1; white-space: nowrap; }
+.hw-card { --u: calc(100cqw / 320); position: relative; overflow: hidden; border-radius: calc(28 * var(--u)); transition: background-color .35s, color .35s; }
+.hw b { font-weight: 800; }
+.hw-swap { display: inline-grid; }
+.hw-swap > span { grid-area: 1 / 1; opacity: 0; transition: opacity .15s; }
+.hw-swap > [data-on='true'] { opacity: 1; transition: opacity .2s .13s; }
+
+.hw-streak { grid-column: 1 / -1; aspect-ratio: 2; background: #b7a0fb; }
+.hw-head { position: absolute; left: calc(19 * var(--u)); top: calc(17 * var(--u)); display: flex; align-items: center; gap: calc(14 * var(--u)); }
+.hw-count { font-size: calc(57 * var(--u)); letter-spacing: -.02em; }
+.hw-label { display: grid; gap: calc(4 * var(--u)); font-size: calc(13.5 * var(--u)); color: rgb(18 18 26 / .8); transition: transform .3s; }
+.hw-label b { font-size: calc(19 * var(--u)); font-weight: 700; color: #12121a; }
+.hw:not([data-phase='after']) .hw-label { transform: translateX(calc(-13 * var(--u))); } /* 11 is narrower than 12 */
+.hw-days { position: absolute; inset: auto calc(18 * var(--u)) calc(12 * var(--u)); display: flex; justify-content: space-between; font-size: calc(12 * var(--u)); font-weight: 700; }
+.hw-days > span { display: grid; justify-items: center; gap: calc(5 * var(--u)); }
+.hw-days i { box-sizing: border-box; display: grid; place-items: center; width: calc(33 * var(--u)); height: calc(33 * var(--u)); border: calc(2.5 * var(--u)) solid #12121a; border-radius: 50%; background: #12121a; color: #fff; transition: background-color .3s; }
+.hw-days svg { width: calc(19 * var(--u)); height: calc(19 * var(--u)); transition: opacity .25s, transform .35s cubic-bezier(.3, 1.4, .5, 1); }
+.hw-days .hw-rest { border-color: transparent; background: #e4dcfb; background-clip: border-box; color: #12121a; }
+.hw:not([data-phase='after']) .hw-today { background: transparent; }
+.hw:not([data-phase='after']) .hw-today svg { opacity: 0; transform: scale(.4); }
+
+/* the squares are drawn on a 160-unit card */
+.hw-checkin, .hw-badge { --u: calc(47.5cqw / 160); aspect-ratio: 1; margin-top: 5cqw; }
+.hw-checkin { background: #12121a; color: #fff; }
+.hw[data-phase='after'] .hw-checkin { background: #b5ebc3; color: #12121a; }
+.hw[data-phase='press'] .hw-checkin { animation: hw-press .4s ease-in-out; }
+@keyframes hw-press { 50% { transform: scale(.95); } }
+.hw-icon { position: absolute; left: calc(17.5 * var(--u)); top: calc(17.5 * var(--u)); display: grid; place-items: center; width: calc(60 * var(--u)); height: calc(60 * var(--u)); border-radius: 50%; background: #ffe24a; color: #12121a; transition: background-color .35s; }
+.hw[data-phase='after'] .hw-icon { background: #fff; }
+.hw-icon .hw-swap > span { display: grid; place-items: center; }
+.hw-icon svg { width: calc(34 * var(--u)); height: calc(34 * var(--u)); }
+.hw-title { position: absolute; left: calc(17.5 * var(--u)); top: calc(101 * var(--u)); font-size: calc(23 * var(--u)); }
+.hw-sub { position: absolute; left: calc(17.5 * var(--u)); top: calc(127.5 * var(--u)); font-size: calc(14 * var(--u)); opacity: .84; }
+
+.hw-badge { background: #fff; }
+.hw-badge > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hw-arc { stroke-dasharray: 11 14; transition: stroke-dasharray .6s cubic-bezier(.5, 0, .2, 1); }
+.hw-dot { transform: rotate(282.86deg); transform-origin: 80px 68.5px; transition: transform .6s cubic-bezier(.5, 0, .2, 1); } /* 11/14 of a turn */
+.hw[data-phase='after'] .hw-arc { stroke-dasharray: 12 14; }
+.hw[data-phase='after'] .hw-dot { transform: rotate(308.57deg); }
+.hw-mid { position: absolute; inset: calc(53.5 * var(--u)) 0 auto; text-align: center; font-size: calc(30 * var(--u)); }
+.hw-mid .hw-swap { justify-items: center; }
+.hw-left { position: absolute; inset: calc(128 * var(--u)) 0 auto; text-align: center; font-size: calc(13.5 * var(--u)); }
+.hw .hw-left { font-weight: 700; }
+
 /* long-form legal text */
 @layer components {
   .legal { line-height: 1.65; }

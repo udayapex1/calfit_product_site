@@ -6,6 +6,7 @@ import { Faq } from '@/components/faq'
 import { FilmPlayer } from '@/components/film-player'
 import { Footer } from '@/components/footer'
 import { Header } from '@/components/header'
+import { HomeWidgets } from '@/components/home-widgets'
 import { Rise } from '@/components/motion'
 import { Phone } from '@/components/phone'
 import { PosterStrip } from '@/components/posters'
@@ -40,6 +41,7 @@ export default function Home() {
         </section>
 
         <Tour />
+        <HomeWidgets />
 
         <section className="bg-page py-20 lg:py-32">
           <div className="wrap">
