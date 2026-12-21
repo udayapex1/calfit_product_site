@@ -1,7 +1,8 @@
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, Check } from 'lucide-react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
+import { Feature, FriendDemo, LogDemo, ProfileDemo, RankDemo, RecordChart, ShareCardDemo, SwitchDemo, VerifyStepsDemo } from '@/components/app-features'
 import { Closing } from '@/components/closing'
 import { PageShell } from '@/components/page-shell'
 import { ClientList, HourBars } from '@/components/roles'
@@ -11,7 +12,9 @@ import { demo } from '@/lib/site'
 
 export const metadata: Metadata = { title: 'Features', description: 'Workout logging, community, challenges, trainer tools and a gym dashboard. Try each Calfit feature right on the page.' }
 
-const GROUPS = [['train', 'Train', 'bg-sky'], ['belong', 'Belong', 'bg-sun'], ['compete', 'Compete', 'bg-lav'], ['run', 'Run a gym', 'bg-ink text-white'], ['control', 'Stay in control', 'bg-lemon']] as const
+const GROUPS = [['new', 'New', 'bg-mint'], ['train', 'Train', 'bg-sky'], ['belong', 'Belong', 'bg-sun'], ['compete', 'Compete', 'bg-lav'], ['run', 'Run a gym', 'bg-ink text-white'], ['control', 'Stay in control', 'bg-lemon']] as const
+
+const PRIVACY = ['Sharing check-ins with friends is off until you turn it on', 'Your workouts and total weight lifted are never shown to others', 'Your phone number is never shown to people who find you in search', 'Block or report anyone', 'Following and the feed are only for people aged 18 and over']
 
 function Group({ id, title, text, href, cta, children }: { id: (typeof GROUPS)[number][0]; title: string; text: string; href: string; cta: string; children: ReactNode }) {
   const tone = GROUPS.find((g) => g[0] === id)![2], dark = id === 'run'
@@ -38,6 +41,19 @@ export default function Features() {
           <nav aria-label="Feature groups" className="mt-9 flex flex-wrap gap-2">{GROUPS.map(([id, label, tone]) => <a key={id} href={`#${id}`} className={`flex min-h-12 items-center rounded-full px-6 text-lg font-bold transition hover:-translate-y-0.5 ${tone}`}>{label}</a>)}</nav>
         </div>
       </section>
+      <Group id="new" title="Train together. See yourself get stronger." text="Log your workouts, keep your personal records, climb your gym’s leaderboard and cheer on your friends, all in Calfit." href="/#download" cta="Get the app">
+        <Feature wide name="Personal records" title="Know your best. Then beat it." text="Your heaviest set becomes your record automatically. See each time you improved and by how much, and share your record as a picture." points={['Records for 12 lifts, including bench press, squat, deadlift and overhead press', 'Progress chart for each lift', 'Ready-made share card in five colours']}><div className="grid grid-cols-1 items-center gap-8 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2"><RecordChart /><ShareCardDemo /></div></Feature>
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+          <Feature name="Gym leaderboard" title="See where you stand." text="Compare your best lifts with others in your gym, one exercise at a time. Show all lifts, or only the verified ones."><RankDemo /></Feature>
+          <Feature name="Verified lifts" title="Proof that you lifted it." text="Ask your gym to confirm a record. When the owner or a trainer approves it, your lift gets a verified mark."><VerifyStepsDemo /></Feature>
+          <Feature name="Friends and activity feed" title="Your gym friends, in one place." text="Find people at your gym, follow them and see their new records and badges. Like, comment or send a cheer when someone needs a push." points={['Friend suggestions from your gym', 'One feed for people you follow, one for your gym']}><FriendDemo /></Feature>
+          <Feature name="Photo posts and profiles" title="Share the work, not just the numbers." text="Post a photo or a few words about your training, and add a profile photo. Your profile brings together your streak, badges and records."><ProfileDemo /></Feature>
+          <Feature name="Notifications that matter" title="Hear about it, even when the app is closed." text="Get a pop-up for new followers, comments, friends’ records, gym notices, fees and your streak. Friends’ news stays silent from 10 pm to 8 am." points={['Separate switches for friends, gym, fees, and streak and badges', 'Likes on a post are grouped, so your phone doesn’t keep buzzing']}><SwitchDemo kind="phone" /></Feature>
+          <Feature name="Email updates" title="Important things reach your inbox too." text="Fee reminders, payment receipts, membership approval and pinned gym notices arrive by email." points={['New followers come in one email a day at most', 'Every email has a link to stop them']}><SwitchDemo kind="email" /></Feature>
+        </div>
+        <Feature wide name="Workout log" title="Every set counts." text="Write down your exercises, sets, weight and reps. Calfit adds up what you lifted and shows your progress week by week." points={['Choose a listed exercise or add your own', 'Total weight lifted per week, in a simple chart', 'Full workout history']}><LogDemo /></Feature>
+        <Feature wide name="Privacy" title="You decide who sees what." text="Make your profile private and approve each follower." className="bg-lemon"><ul className="space-y-3">{PRIVACY.map((p) => <li key={p} className="flex gap-3 text-lg font-bold leading-snug"><Check size={22} strokeWidth={3} aria-hidden="true" className="shrink-0" />{p}</li>)}</ul></Feature>
+      </Group>
       <Group id="train" title="Two taps per set." text="Adjust the weight, tick the box. Push the last set past 80 kg to beat the record." href={demo('/workout')} cta="Log a full workout">
         <div className="grid gap-5 lg:grid-cols-[1.2fr_1fr]"><SetLogger /><Strength /></div>
         <Booking />

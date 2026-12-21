@@ -12,6 +12,7 @@ import { Phone } from '@/components/phone'
 import { PosterStrip } from '@/components/posters'
 import { Roles } from '@/components/roles'
 import { ScoreLab } from '@/components/score-lab'
+import { Together } from '@/components/together'
 import { Tour } from '@/components/tour'
 import { LinkBtn } from '@/components/ui'
 import { Weights } from '@/components/weights'
@@ -42,6 +43,7 @@ export default function Home() {
 
         <Tour />
         <HomeWidgets />
+        <Together />
 
         <section className="bg-page py-20 lg:py-32">
           <div className="wrap">

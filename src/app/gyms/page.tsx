@@ -1,5 +1,6 @@
 import { ArrowRight, Check, MessageCircle, X } from 'lucide-react'
 import type { Metadata } from 'next'
+import { VerifyQueueDemo } from '@/components/app-features'
 import { Shape } from '@/components/art'
 import { FeeBook, QrCheckIn } from '@/components/gym-widgets'
 import { Rise } from '@/components/motion'
@@ -18,6 +19,12 @@ const STEPS = [
   ['Import your list', 'Bring in the names and phone numbers you already have.', 'bg-lemon'],
   ['Add your trainers', 'Choose who gets access. They share workout and diet plans with members.', 'bg-rose'],
   ['Put up the QR code', 'Members sign in with Google, scan at the door and start training.', 'bg-mint'],
+] as const
+const BACK = [
+  ['Verify lifts', 'Approve or decline members’ records in the app, so the leaderboard means something.'],
+  ['Join requests on your phone', 'Owners get a notification when someone asks to join.'],
+  ['Automatic receipts', 'Members get a notification and an email when you record their payment.'],
+  ['Notices that get read', 'Members get a notification, and pinned notices also go out by email.'],
 ] as const
 const SEES = ['Names of your members', 'Check-ins at your gym', 'Fees and payments you record', 'Plans your trainers share']
 const NOT = ['What members do at other gyms', 'Where members are', 'Their Google password']
@@ -53,6 +60,16 @@ export default function Gyms() {
             <h2 className={H2}>One scan at the door.</h2>
             <p className="mt-6 max-w-[42ch] text-xl leading-relaxed">Members scan the code at your gym. Their phone confirms they are actually there, so nobody checks in from the sofa.</p>
           </div>
+        </div>
+      </section>
+
+      <section className="bg-mint py-20 lg:py-28">
+        <div className="wrap grid items-center gap-12 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
+          <div>
+            <h2 className={H2}>A gym your members want to come back to.</h2>
+            <ul className="mt-10 grid gap-x-8 gap-y-7 sm:grid-cols-2">{BACK.map(([t, d]) => <li key={t}><h3 className="text-2xl font-extrabold tracking-tight">{t}</h3><p className="mt-1 text-lg leading-relaxed">{d}</p></li>)}</ul>
+          </div>
+          <VerifyQueueDemo />
         </div>
       </section>
 
