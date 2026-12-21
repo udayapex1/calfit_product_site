@@ -24,7 +24,7 @@ export const Poster = ({ i, className }: { i: number; className?: string }) => <
 
 /** Posters on a wall: scrolls sideways, and keyboard users can focus it and use the arrow keys. */
 export const PosterStrip = () => (
-  <div role="group" aria-label="Campaign posters" tabIndex={0} className="flex snap-x snap-mandatory gap-5 overflow-x-auto px-[clamp(1.25rem,4vw,3rem)] pb-6 [scrollbar-color:#12121a_transparent]">
-    {[3, 0, 2, 1, 5, 4].map((i) => <div key={i} className="w-[min(74vw,400px)] shrink-0 snap-center"><Poster i={i} className="rounded-[32px]" /></div>)}
+  <div role="group" aria-label="Campaign posters" tabIndex={0} data-strip-track data-cursor="Look" className="flex snap-x snap-mandatory gap-5 overflow-x-auto px-[clamp(1.25rem,4vw,3rem)] pb-6 pt-4 [scrollbar-color:#12121a_transparent]">
+    {[3, 0, 2, 1, 5, 4].map((i) => <div key={i} className="w-[min(74vw,400px)] shrink-0 lg:w-[min(400px,42vh)] snap-center"><div data-tilt="12" className="rounded-[32px]"><Poster i={i} className="rounded-[32px]" /></div></div>)}
   </div>
 )

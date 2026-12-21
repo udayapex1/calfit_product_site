@@ -21,22 +21,22 @@ export const HourBars = ({ bar = 'bg-lav', peak = 'bg-lemon' }: { bar?: string; 
 )
 
 export const Roles = () => (
-  <div className="space-y-5">
-    <Rise className="grid items-center gap-10 rounded-[44px] bg-sky p-7 sm:p-12 lg:grid-cols-2">
+  <div data-stack className="space-y-5">
+    <div><Rise className="grid items-center gap-10 rounded-[44px] bg-sky p-7 sm:p-12 lg:grid-cols-2">
       <div>
         <h3 className="display text-[clamp(2.25rem,4.5vw,4rem)]">For trainers: see who needs you today.</h3>
         <p className="mt-5 max-w-[44ch] text-xl leading-relaxed">Assign a plan and watch adherence and strength gains per member. The one who went quiet is easy to spot.</p>
         <div className="mt-8"><LinkBtn href={demo('/trainers')}>Open the trainer view<ArrowRight size={19} /></LinkBtn></div>
       </div>
-      <div className="rounded-[36px] bg-white p-6 sm:p-8"><p className="mb-5 text-xl font-extrabold">Plan adherence</p><ClientList /></div>
-    </Rise>
-    <Rise className="on-ink grid items-center gap-10 rounded-[44px] bg-ink p-7 text-white sm:p-12 lg:grid-cols-2">
+      <div data-tilt="8" className="rounded-[36px] bg-white p-6 sm:p-8"><p className="mb-5 text-xl font-extrabold">Plan adherence</p><ClientList /></div>
+    </Rise></div>
+    <div><Rise className="on-ink grid items-center gap-10 rounded-[44px] bg-ink p-7 text-white sm:p-12 lg:grid-cols-2">
       <div className="lg:order-2">
         <h3 className="display text-[clamp(2.25rem,4.5vw,4rem)]">For gyms: a floor you can read.</h3>
         <p className="mt-5 max-w-[44ch] text-xl leading-relaxed text-white/80">Check-ins by the hour, who is in right now and which club challenge is pulling people back.</p>
         <div className="mt-8"><LinkBtn variant="lemon" href={demo('/gym')}>Open the gym dashboard<ArrowRight size={19} /></LinkBtn><Link href="/gyms" className="mt-5 flex min-h-11 w-fit items-center font-extrabold underline decoration-2 underline-offset-8">Fees, check-in and setup for gyms</Link></div>
       </div>
-      <div className="rounded-[36px] bg-white/8 p-6 sm:p-8"><p className="mb-5 text-xl font-extrabold">Check-ins by hour</p><HourBars /></div>
-    </Rise>
+      <div data-tilt="8" className="rounded-[36px] bg-white/8 p-6 sm:p-8"><p className="mb-5 text-xl font-extrabold">Check-ins by hour</p><HourBars /></div>
+    </Rise></div>
   </div>
 )

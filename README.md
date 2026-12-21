@@ -1,6 +1,6 @@
 # Calfit website
 
-Product site for Calfit, built with Next.js (App Router), Tailwind CSS and Framer Motion.
+Product site for Calfit, built with Next.js (App Router), Tailwind CSS, Framer Motion, GSAP and Lenis.
 
 | Page | What it shows |
 | --- | --- |
@@ -24,6 +24,12 @@ Product site for Calfit, built with Next.js (App Router), Tailwind CSS and Frame
 
 `LogoPlay` (in `src/components/logo.tsx`) builds the logo once, `Loader` loops the mark while something loads. The motion is CSS in `globals.css`. The opening screen in `src/components/splash.tsx` plays once per browser session; a click or key skips it, and it never shows with reduced motion on.
 
+## Motion
+
+Things land, they do not fade. Page titles use `Headline` (CSS only). Scroll effects are set with `data-` attributes, listed at the top of `src/lib/fx-engine.ts`: for example `data-title="drop"` on a heading, `data-land` on a list, `data-tilt="8"` on a card, `data-cursor="Look"` for a cursor label. `src/components/fx.tsx` holds the page curtain, magnetic buttons and cursor.
+
+All of it is off with reduced motion, data saver or a two-core device, and on `/film`. Nothing is hidden while it waits, so the pages read fine without JavaScript.
+
 ## Before launch
 
 In `src/lib/site.ts`, set the real domain, add a WhatsApp number for gym enquiries and paste each store link into `stores`. A store with no link shows "Coming soon".
@@ -32,5 +38,5 @@ In `src/lib/site.ts`, set the real domain, add a WhatsApp number for gym enquiri
 
 - `npm run demo` recreates `public/demo.html` from `../ONE-CLUB-for-developer`, replacing the old brand name.
 - `npm run music` recreates the original soundtrack. It needs Python with numpy, and ffmpeg.
-- `npm run film` re-renders `public/film/calfit-film.mp4` and its poster from `src/components/film.tsx`. It needs Chrome, ffmpeg and a running site. Set `CHROME` or `SITE` if yours differ from the defaults.
+- `npm run film` re-renders `public/film/calfit-film.mp4` and its poster from `src/components/film.tsx`. It needs Chrome, ffmpeg and a running site. Set `CHROME` or `SITE` if yours differ from the defaults. Four Chromes share the work; set `WORKERS=2` on a small machine.
 # calfit_product_site

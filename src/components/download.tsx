@@ -100,7 +100,7 @@ export function Download() {
     <section ref={root} id="download" data-step={`${i}-${phase}`} className="relative overflow-hidden bg-lemon">
       <div className="wrap grid gap-12 pt-20 lg:grid-cols-[1.25fr_1fr] lg:pt-28">
         <div className="relative z-10 lg:pb-28">
-          <h2 className="display text-[clamp(2.75rem,7vw,6.25rem)]">{['Android', 'or iPhone.', 'Same crew.'].map((l, n) => <motion.span key={l} className="block origin-left" initial={{ y: 90, rotate: 5 }} whileInView={{ y: 0, rotate: 0 }} viewport={{ once: true }} transition={{ ...LAND, delay: n * 0.09 }}>{l}{' '}</motion.span>)}</h2>
+          <h2 data-title="none" className="display text-[clamp(2.75rem,7vw,6.25rem)]">{['Android', 'or iPhone.', 'Same crew.'].map((l, n) => <motion.span key={l} className="block origin-left" initial={{ y: 90, rotate: 5 }} whileInView={{ y: 0, rotate: 0 }} viewport={{ once: true }} transition={{ ...LAND, delay: n * 0.09 }}>{l}{' '}</motion.span>)}</h2>
           <p className="mt-6 max-w-[42ch] text-xl leading-relaxed">{live ? 'Pick your store and bring your gym with you.' : 'Calfit is on its way to these stores. Until then, the full demo runs in your browser.'}</p>
           <div className="mt-10 space-y-8">
             {['Android', 'iPhone'].map((p) => (

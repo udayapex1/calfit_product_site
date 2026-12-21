@@ -3,8 +3,10 @@ import type { Metadata } from 'next'
 import { VerifyQueueDemo } from '@/components/app-features'
 import { Shape } from '@/components/art'
 import { FeeBook, QrCheckIn } from '@/components/gym-widgets'
+import { Headline } from '@/components/headline'
 import { Rise } from '@/components/motion'
 import { PageShell } from '@/components/page-shell'
+import { Ribbon } from '@/components/ribbon'
 import { LinkBtn } from '@/components/ui'
 import { demo, gymWhatsapp } from '@/lib/site'
 
@@ -32,13 +34,13 @@ const NOT = ['What members do at other gyms', 'Where members are', 'Their Google
 export default function Gyms() {
   return (
     <PageShell bg="bg-sun">
-      <section className="relative overflow-hidden bg-sun pb-20 pt-14 lg:pb-28 lg:pt-24">
-        <div aria-hidden="true" className="absolute -right-16 top-8 max-lg:hidden"><Shape kind="dumbbell" color="slate" size={520} rotate={-24} /></div>
-        <div aria-hidden="true" className="absolute bottom-10 right-[26rem] max-lg:hidden"><Shape kind="ring" color="yellow" size={170} /></div>
+      <section data-depth-root className="relative overflow-hidden bg-sun pb-20 pt-14 lg:pb-28 lg:pt-24">
+        <div aria-hidden="true" className="absolute -right-16 top-8 max-lg:hidden"><div className="enter-phone"><div data-depth="-60"><div data-spin="50"><Shape kind="dumbbell" color="slate" size={520} rotate={-24} /></div></div></div></div>
+        <div aria-hidden="true" className="absolute bottom-10 right-[26rem] max-lg:hidden"><div className="enter-phone"><div data-depth="110"><Shape kind="ring" color="yellow" size={170} /></div></div></div>
         <div className="wrap relative">
-          <h1 className="display max-w-[9ch] text-[clamp(3.25rem,9vw,8.5rem)]">Put the paper register away.</h1>
-          <p className="mt-7 max-w-[40ch] text-xl leading-relaxed">Check-ins, fees, members and trainer plans in one app that your members carry too.</p>
-          <div className="mt-9 flex flex-wrap gap-3"><Action /><LinkBtn variant="light" href="#fees">See how it works</LinkBtn></div>
+          <Headline text="Put the paper register away." className="max-w-[9ch] text-[clamp(3.25rem,9vw,8.5rem)]" />
+          <p className="enter mt-7 max-w-[40ch] text-xl leading-relaxed">Check-ins, fees, members and trainer plans in one app that your members carry too.</p>
+          <div style={{ '--n': 1 } as React.CSSProperties} className="enter mt-9 flex flex-wrap gap-3"><Action /><LinkBtn variant="light" href="#fees">See how it works</LinkBtn></div>
         </div>
       </section>
 
@@ -57,7 +59,7 @@ export default function Gyms() {
         <div className="wrap grid items-center gap-12 lg:grid-cols-2">
           <QrCheckIn />
           <div className="max-lg:order-first">
-            <h2 className={H2}>One scan at the door.</h2>
+            <h2 data-title="roll" className={H2}>One scan at the door.</h2>
             <p className="mt-6 max-w-[42ch] text-xl leading-relaxed">Members scan the code at your gym. Their phone confirms they are actually there, so nobody checks in from the sofa.</p>
           </div>
         </div>
@@ -66,8 +68,8 @@ export default function Gyms() {
       <section className="bg-mint py-20 lg:py-28">
         <div className="wrap grid items-center gap-12 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
           <div>
-            <h2 className={H2}>A gym your members want to come back to.</h2>
-            <ul className="mt-10 grid gap-x-8 gap-y-7 sm:grid-cols-2">{BACK.map(([t, d]) => <li key={t}><h3 className="text-2xl font-extrabold tracking-tight">{t}</h3><p className="mt-1 text-lg leading-relaxed">{d}</p></li>)}</ul>
+            <h2 data-title="swing" className={H2}>A gym your members want to come back to.</h2>
+            <ul data-land="side" className="mt-10 grid gap-x-8 gap-y-7 sm:grid-cols-2">{BACK.map(([t, d]) => <li key={t}><h3 className="text-2xl font-extrabold tracking-tight">{t}</h3><p className="mt-1 text-lg leading-relaxed">{d}</p></li>)}</ul>
           </div>
           <VerifyQueueDemo />
         </div>
@@ -75,8 +77,8 @@ export default function Gyms() {
 
       <section className="bg-app py-20 lg:py-28">
         <div className="wrap">
-          <h2 className={`${H2} mb-12 max-w-[12ch]`}>Set up from the list you have.</h2>
-          <ol className="grid gap-5 lg:grid-cols-3">{STEPS.map(([t, d, c], i) => <li key={t}><Rise delay={i * 0.08} className={`flex h-full min-h-72 flex-col justify-between rounded-[40px] p-8 ${c}`}><span aria-hidden="true" className="display text-8xl">{i + 1}</span><div><h3 className="text-3xl font-extrabold tracking-tight">{t}</h3><p className="mt-2 text-lg leading-relaxed">{d}</p></div></Rise></li>)}</ol>
+          <h2 data-title="drop" className={`${H2} mb-12 max-w-[12ch]`}>Set up from the list you have.</h2>
+          <ol className="grid gap-5 lg:grid-cols-3">{STEPS.map(([t, d, c], i) => <li key={t}><Rise delay={i * 0.08} className="h-full"><div data-tilt="8" className={`flex h-full min-h-72 flex-col justify-between rounded-[40px] p-8 ${c}`}><span aria-hidden="true" className="display text-8xl">{i + 1}</span><div><h3 className="text-3xl font-extrabold tracking-tight">{t}</h3><p className="mt-2 text-lg leading-relaxed">{d}</p></div></div></Rise></li>)}</ol>
           <p className="mt-6 max-w-[60ch] text-mute">Only add people who are, or want to be, members or staff of your gym.</p>
         </div>
       </section>
@@ -84,15 +86,16 @@ export default function Gyms() {
       <section className="bg-sky py-20 lg:py-28">
         <div className="wrap">
           <h2 className={`${H2} mb-12 max-w-[13ch]`}>Members trust it because it has limits.</h2>
-          <div className="grid gap-5 lg:grid-cols-2">
-            <div className="rounded-[40px] bg-white p-8 sm:p-10"><h3 className="text-2xl font-extrabold">Your gym sees</h3><ul className="mt-5 space-y-4 text-xl">{SEES.map((x) => <li key={x} className="flex items-center gap-4"><span className="grid size-9 shrink-0 place-items-center rounded-full bg-mint"><Check size={19} strokeWidth={3} aria-hidden="true" /></span>{x}</li>)}</ul></div>
-            <div className="rounded-[40px] bg-ink p-8 text-white sm:p-10"><h3 className="text-2xl font-extrabold">Your gym never sees</h3><ul className="mt-5 space-y-4 text-xl">{NOT.map((x) => <li key={x} className="flex items-center gap-4"><span className="grid size-9 shrink-0 place-items-center rounded-full bg-white/15"><X size={19} strokeWidth={3} aria-hidden="true" /></span>{x}</li>)}</ul></div>
+          <div data-land className="grid gap-5 lg:grid-cols-2">
+            <div data-tilt="5" className="rounded-[40px] bg-white p-8 sm:p-10"><h3 className="text-2xl font-extrabold">Your gym sees</h3><ul className="mt-5 space-y-4 text-xl">{SEES.map((x) => <li key={x} className="flex items-center gap-4"><span className="grid size-9 shrink-0 place-items-center rounded-full bg-mint"><Check size={19} strokeWidth={3} aria-hidden="true" /></span>{x}</li>)}</ul></div>
+            <div data-tilt="5" className="rounded-[40px] bg-ink p-8 text-white sm:p-10"><h3 className="text-2xl font-extrabold">Your gym never sees</h3><ul className="mt-5 space-y-4 text-xl">{NOT.map((x) => <li key={x} className="flex items-center gap-4"><span className="grid size-9 shrink-0 place-items-center rounded-full bg-white/15"><X size={19} strokeWidth={3} aria-hidden="true" /></span>{x}</li>)}</ul></div>
           </div>
         </div>
       </section>
 
+      <Ribbon className="bg-ink text-sun" words={['Stronger together', 'Train with your gym, not beside it']} />
       <section className="bg-lemon py-24 text-center lg:py-32">
-        <div className="wrap"><h2 className="display mx-auto max-w-[12ch] text-[clamp(3.25rem,8vw,7.5rem)]">Open tomorrow without the register.</h2><div className="mt-10 flex justify-center"><Action /></div></div>
+        <div className="wrap"><h2 data-title="weigh" className="display mx-auto max-w-[12ch] text-[clamp(3.25rem,8vw,7.5rem)]">Open tomorrow without the register.</h2><div className="mt-10 flex justify-center"><Action /></div></div>
       </section>
     </PageShell>
   )

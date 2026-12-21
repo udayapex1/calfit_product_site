@@ -21,7 +21,7 @@ const Swap = ({ done, a, b }: { done: boolean; a: ReactNode; b: ReactNode }) => 
 )
 
 /** The three Android widgets. Sizes are in `--u`, 1/320 of the streak card's width; see globals.css. */
-function Widgets({ phase }: { phase: Phase }) {
+export function Widgets({ phase }: { phase: Phase }) {
   const done = phase === 'after'
   return (
     <div className="hw" data-phase={phase}>
@@ -88,15 +88,15 @@ export function HomeWidgets() {
     <section id="widgets" className="bg-app py-20 lg:py-32">
       <div className="wrap grid gap-x-12 gap-y-12 lg:grid-cols-[1.25fr_1fr] lg:grid-rows-[auto_1fr]">
         <div>
-          <h2 className="display text-[clamp(2.75rem,7vw,6.25rem)]">Your streak, on your home screen.</h2>
+          <h2 data-title="roll" className="display text-[clamp(2.75rem,7vw,6.25rem)]">Your streak, on your home screen.</h2>
           <p className="mt-6 max-w-[42ch] text-xl leading-relaxed">See your progress and get to check-in without hunting for the app.</p>
         </div>
         <div ref={art} className="relative mx-auto w-full max-w-[390px] self-center lg:col-start-2 lg:row-span-2 lg:row-start-1">
-          <HomeScreen phase={still ? 'after' : phase} />
+          <div data-rise><div data-tilt="9" className="rounded-[46px]"><HomeScreen phase={still ? 'after' : phase} /></div></div>
           <button type="button" onClick={() => setPaused(!paused)} aria-label={paused ? 'Play widget animation' : 'Pause widget animation'} className="absolute -bottom-4 -right-2 z-20 grid size-12 place-items-center rounded-full bg-white shadow-lg transition active:scale-95 motion-reduce:hidden">{paused ? <Play size={18} fill="currentColor" /> : <Pause size={18} fill="currentColor" />}</button>
         </div>
         <div>
-          <ul className="grid gap-7 sm:grid-cols-3 lg:grid-cols-1">{ITEMS.map(([title, text]) => (
+          <ul data-land="side" className="grid gap-7 sm:grid-cols-3 lg:grid-cols-1">{ITEMS.map(([title, text]) => (
             <li key={title}><h3 className="text-2xl font-extrabold tracking-tight">{title}</h3><p className="mt-1 max-w-[44ch] text-lg leading-relaxed">{text}</p></li>
           ))}</ul>
           <div className="mt-9 flex flex-wrap items-center gap-x-5 gap-y-3"><LinkBtn href="#download">Get the app<ArrowRight size={19} /></LinkBtn><p className="font-bold text-mute">Widgets are for Android.</p></div>

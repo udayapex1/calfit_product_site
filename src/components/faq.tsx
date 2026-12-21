@@ -16,9 +16,9 @@ export const Faq = () => (
   <section id="faq" className="bg-app py-20 lg:py-32">
     <div className="wrap grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
       <h2 className="display text-[clamp(2.75rem,6vw,5.5rem)]">Asked at the front desk.</h2>
-      <div className="border-b-2 border-ink">{ITEMS.map(([q, a]) => (
+      <div data-land="side" className="border-b-2 border-ink">{ITEMS.map(([q, a]) => (
         <details key={q} className="group border-t-2 border-ink">
-          <summary className="flex min-h-20 list-none items-center justify-between gap-5 py-5 text-2xl font-extrabold tracking-tight [&::-webkit-details-marker]:hidden">{q}<Plus aria-hidden="true" className="shrink-0 transition-transform duration-300 group-open:rotate-45" /></summary>
+          <summary className="flex min-h-20 list-none items-center justify-between gap-5 py-5 text-2xl font-extrabold tracking-tight transition-[padding] duration-300 hover:pl-4 group-open:pl-0 [&::-webkit-details-marker]:hidden">{q}<Plus aria-hidden="true" className="shrink-0 transition-transform duration-300 group-open:rotate-45" /></summary>
           <p className="max-w-[60ch] pb-7 text-lg leading-relaxed">{a}</p>
         </details>
       ))}</div>

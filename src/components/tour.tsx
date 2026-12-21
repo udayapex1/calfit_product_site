@@ -48,14 +48,14 @@ export function Tour() {
             <article key={c.screen} ref={(el) => { items.current[i] = el }} className={`flex flex-col justify-center px-5 py-16 sm:px-10 lg:min-h-screen lg:px-0 ${c.tone}`}>
               <h2 className="display max-w-[12ch] text-[clamp(2.75rem,6vw,5.5rem)]">{c.title}</h2>
               <p className="mt-6 max-w-[46ch] text-xl leading-relaxed">{c.text}</p>
-              <ul className="mt-6 space-y-2.5">{c.points.map((p) => <li key={p} className="flex items-center gap-3 text-lg font-bold"><span className="grid size-7 shrink-0 place-items-center rounded-full bg-ink text-white"><Check size={15} strokeWidth={3} /></span>{p}</li>)}</ul>
+              <ul data-land="side" className="mt-6 space-y-2.5">{c.points.map((p) => <li key={p} className="flex items-center gap-3 text-lg font-bold"><span className="grid size-7 shrink-0 place-items-center rounded-full bg-ink text-white"><Check size={15} strokeWidth={3} /></span>{p}</li>)}</ul>
               <div className="mt-9"><LinkBtn href={demo(c.to)}>{c.cta}<ArrowRight size={19} /></LinkBtn></div>
-              <div className="mt-12 flex justify-center lg:hidden"><Phone screen={c.screen} /></div>
+              <div className="mt-12 flex justify-center lg:hidden"><div data-rise><Phone screen={c.screen} /></div></div>
             </article>
           ))}
         </div>
         <div className="hidden lg:block">
-          <div className="sticky top-0 flex h-screen items-center justify-center pt-16"><div className="origin-center xl:scale-[1.12]"><LiveScreen screen={CHAPTERS[active].screen} /></div></div>
+          <div className="sticky top-0 flex h-screen items-center justify-center pt-16"><div className="origin-center xl:scale-[1.12]"><div data-tilt="12" className="rounded-[46px]"><LiveScreen screen={CHAPTERS[active].screen} /></div></div></div>
         </div>
       </div>
     </section>

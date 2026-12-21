@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react'
 import { byId } from '@/lib/data'
 import { num } from '@/lib/score'
 import { Avatar } from './art'
+import { Num } from './num'
 import { PhoneFrame } from './phone'
 import { btn } from './ui'
 
@@ -18,7 +19,7 @@ export function FeeBook() {
   return (
     <div className="rounded-[36px] bg-white p-6 sm:p-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <p role="status" className="leading-tight"><span className="display block text-6xl tabular-nums">₹{num(got)}</span><span className="text-lg">received of ₹{num(total)} this month</span></p>
+        <p role="status" className="leading-tight"><span className="display block text-6xl tabular-nums">₹<Num value={got} /></span><span className="text-lg">received of ₹{num(total)} this month</span></p>
         <button type="button" aria-pressed={dueOnly} onClick={() => setDueOnly(!dueOnly)} className={`min-h-11 rounded-full px-5 font-bold transition ${dueOnly ? 'bg-ink text-white' : 'bg-app hover:bg-page'}`}>Only unpaid</button>
       </div>
       <div className="mt-5 h-3 overflow-hidden rounded-full bg-ink/12"><div className="h-full rounded-full bg-ink transition-transform duration-500" style={{ transform: `translateX(${(got / total) * 100 - 100}%)` }} /></div>

@@ -4,7 +4,9 @@ import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { Feature, FriendDemo, LogDemo, ProfileDemo, RankDemo, RecordChart, ShareCardDemo, SwitchDemo, VerifyStepsDemo } from '@/components/app-features'
 import { Closing } from '@/components/closing'
+import { Headline } from '@/components/headline'
 import { PageShell } from '@/components/page-shell'
+import { Ribbon } from '@/components/ribbon'
 import { ClientList, HourBars } from '@/components/roles'
 import { LinkBtn } from '@/components/ui'
 import { Booking, Challenges, Chat, CheckIn, Controls, FeedPost, Formula, SetLogger, Strength, TrainerOfMonth } from '@/components/widgets'
@@ -17,15 +19,15 @@ const GROUPS = [['new', 'New', 'bg-mint'], ['train', 'Train', 'bg-sky'], ['belon
 const PRIVACY = ['Sharing check-ins with friends is off until you turn it on', 'Your workouts and total weight lifted are never shown to others', 'Your phone number is never shown to people who find you in search', 'Block or report anyone', 'Following and the feed are only for people aged 18 and over']
 
 function Group({ id, title, text, href, cta, children }: { id: (typeof GROUPS)[number][0]; title: string; text: string; href: string; cta: string; children: ReactNode }) {
-  const tone = GROUPS.find((g) => g[0] === id)![2], dark = id === 'run'
+  const tone = GROUPS.find((g) => g[0] === id)![2], arrive = { new: 'weigh', train: 'drop', belong: 'swing', compete: 'roll', run: 'lines', control: 'lines' }[id], dark = id === 'run'
   return (
     <section id={id} className={`py-20 lg:py-28 ${tone} ${dark ? 'on-ink' : ''}`}>
       <div className="wrap">
         <div className="mb-12 grid items-end gap-6 lg:grid-cols-[1.4fr_1fr]">
-          <h2 className="display max-w-[13ch] text-[clamp(2.75rem,6.5vw,6rem)]">{title}</h2>
+          <h2 data-title={arrive} className="display max-w-[13ch] text-[clamp(2.75rem,6.5vw,6rem)]">{title}</h2>
           <div><p className="max-w-[44ch] text-xl leading-relaxed">{text}</p><LinkBtn sm variant={dark ? 'lemon' : 'ink'} href={href} className="mt-5">{cta}<ArrowRight size={17} /></LinkBtn></div>
         </div>
-        <div className="space-y-5 text-ink">{children}</div>
+        <div data-land className="space-y-5 text-ink">{children}</div>
       </div>
     </section>
   )
@@ -36,9 +38,9 @@ export default function Features() {
     <PageShell bg="bg-page">
       <section className="bg-page pb-16 pt-16 lg:pb-24 lg:pt-24">
         <div className="wrap">
-          <h1 className="display max-w-[12ch] text-[clamp(3.25rem,9vw,8.5rem)]">Don’t read the features. Press them.</h1>
-          <p className="mt-7 max-w-[46ch] text-xl leading-relaxed">Everything below works. Tick sets, book a class, message Priya, finish a challenge.</p>
-          <nav aria-label="Feature groups" className="mt-9 flex flex-wrap gap-2">{GROUPS.map(([id, label, tone]) => <a key={id} href={`#${id}`} className={`flex min-h-12 items-center rounded-full px-6 text-lg font-bold transition hover:-translate-y-0.5 ${tone}`}>{label}</a>)}</nav>
+          <Headline text="Don’t read the features. Press them." className="max-w-[12ch] text-[clamp(3.25rem,9vw,8.5rem)]" />
+          <p className="enter mt-7 max-w-[46ch] text-xl leading-relaxed">Everything below works. Tick sets, book a class, message Priya, finish a challenge.</p>
+          <nav aria-label="Feature groups" className="mt-9 flex flex-wrap gap-2">{GROUPS.map(([id, label, tone], i) => <a key={id} data-magnet href={`#${id}`} style={{ '--n': i + 1 } as React.CSSProperties} className={`enter flex min-h-12 items-center rounded-full px-6 text-lg font-bold transition-[translate] duration-200 ${tone}`}>{label}</a>)}</nav>
         </div>
       </section>
       <Group id="new" title="Train together. See yourself get stronger." text="Log your workouts, keep your personal records, climb your gym’s leaderboard and cheer on your friends, all in Calfit." href="/#download" cta="Get the app">
@@ -54,6 +56,7 @@ export default function Features() {
         <Feature wide name="Workout log" title="Every set counts." text="Write down your exercises, sets, weight and reps. Calfit adds up what you lifted and shows your progress week by week." points={['Choose a listed exercise or add your own', 'Total weight lifted per week, in a simple chart', 'Full workout history']}><LogDemo /></Feature>
         <Feature wide name="Privacy" title="You decide who sees what." text="Make your profile private and approve each follower." className="bg-lemon"><ul className="space-y-3">{PRIVACY.map((p) => <li key={p} className="flex gap-3 text-lg font-bold leading-snug"><Check size={22} strokeWidth={3} aria-hidden="true" className="shrink-0" />{p}</li>)}</ul></Feature>
       </Group>
+      <Ribbon className="bg-ink text-mint" words={['Show up', 'Stack days', 'Stronger together']} />
       <Group id="train" title="Two taps per set." text="Adjust the weight, tick the box. Push the last set past 80 kg to beat the record." href={demo('/workout')} cta="Log a full workout">
         <div className="grid gap-5 lg:grid-cols-[1.2fr_1fr]"><SetLogger /><Strength /></div>
         <Booking />

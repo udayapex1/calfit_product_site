@@ -2,9 +2,9 @@
 import { BadgeCheck, Check, CircleDashed, Clock, Heart, MessageCircle, Plus, RotateCcw } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import { byId } from '@/lib/data'
-import { num } from '@/lib/score'
 import { Avatar, PostArt, Shape } from './art'
 import { Logo } from './logo'
+import { Num } from './num'
 import { btn, Tag } from './ui'
 
 // Small pressable versions of app screens, with fictional people. Labels and colours follow the app.
@@ -31,7 +31,7 @@ export function LogDemo() {
     <div>
       <div className="flex items-center justify-between gap-3"><p className="text-lg font-extrabold">Squat</p><button type="button" onClick={() => setN(full ? 2 : n + 1)} className={btn('ink', true)}>{full ? <><RotateCcw size={16} />Start over</> : <><Plus size={17} />Add set</>}</button></div>
       <div className="@container"><ol className="mt-3 grid min-h-[6.25rem] grid-cols-3 content-start gap-1.5 @max-[270px]:min-h-[9.5rem] @max-[270px]:grid-cols-2">{SETS.slice(0, n).map(([kg, reps], i) => <li key={i} className="rounded-2xl bg-mint px-2 py-2.5 text-center font-bold tabular-nums"><span className="sr-only">Set {i + 1}: </span>{kg} kg × {reps}</li>)}</ol></div>
-      <p role="status" className="mb-3 mt-4 leading-tight"><span className="block text-3xl font-extrabold tabular-nums tracking-tight">{num(total)} kg</span>lifted this week</p>
+      <p role="status" className="mb-3 mt-4 leading-tight"><span className="block text-3xl font-extrabold tabular-nums tracking-tight"><Num value={total} /> kg</span>lifted this week</p>
       <Bars label="Weight lifted per week, last five weeks" data={[...WEEKS, ['Now', total]]} />
     </div>
   )
@@ -43,7 +43,7 @@ export function ShareCardDemo() {
   const [tone, setTone] = useState<number>(4)
   return (
     <div className="@container">
-      <div role="img" aria-label={`Share card: 80 kg bench press, verified, on ${TONES[tone][0].toLowerCase()}`} className="relative mx-auto flex aspect-[4/5] w-full max-w-[300px] flex-col overflow-hidden rounded-[28px] p-6 transition-colors duration-300" style={{ backgroundColor: TONES[tone][1] }}>
+      <div data-tilt="16" role="img" aria-label={`Share card: 80 kg bench press, verified, on ${TONES[tone][0].toLowerCase()}`} className="relative mx-auto flex aspect-[4/5] w-full max-w-[300px] flex-col overflow-hidden rounded-[28px] p-6 transition-colors duration-300" style={{ backgroundColor: TONES[tone][1] }}>
         <div className="absolute -right-5 top-10"><Shape kind="ring" color="orange" size={116} rotate={14} /></div>
         <div className="absolute right-9 top-24 @max-[250px]:hidden"><Shape kind="dumbbell" color="slate" size={108} rotate={-18} /></div>
         <div aria-hidden="true" className="relative flex h-full flex-col">
@@ -104,7 +104,7 @@ export function FriendDemo() {
 export const ProfileDemo = () => (
   <div>
     <div className="flex items-center gap-4"><Avatar id="jo" size={72} /><p className="leading-tight"><strong className="block text-2xl tracking-tight">Jo Kim</strong>Mobility first, then everything else.</p></div>
-    <dl className="my-4 grid grid-cols-3 gap-2">{[['day streak', 18], ['badges', 3], ['records', 6]].map(([k, v]) => <div key={k} className="flex flex-col-reverse rounded-3xl bg-app px-2 py-3 text-center"><dt className="text-sm font-bold">{k}</dt><dd className="text-3xl font-extrabold">{v}</dd></div>)}</dl>
+    <dl className="my-4 grid grid-cols-3 gap-2">{[['day streak', 18], ['badges', 3], ['records', 6]].map(([k, v]) => <div key={k} className="flex flex-col-reverse rounded-3xl bg-app px-2 py-3 text-center"><dt className="text-sm font-bold">{k}</dt><dd className="text-3xl font-extrabold"><Num value={v as number} /></dd></div>)}</dl>
     <div aria-hidden="true"><PostArt n={2} /></div>
     <p className="mt-3 text-lg">Thirty minutes of hips and shoulders. Rest days count too.</p>
   </div>
@@ -167,7 +167,7 @@ export function VerifyQueueDemo() {
 
 /** White card on the features page: what it is called, what it does, and a version to press. */
 export const Feature = ({ name, title, text, points, className = 'bg-white', wide, children }: { name: string; title: string; text: string; points?: string[]; className?: string; wide?: boolean; children?: ReactNode }) => (
-  <article className={`rounded-[40px] p-5 sm:p-9 ${wide ? 'grid grid-cols-1 items-center gap-10 lg:grid-cols-[1fr_1.25fr]' : 'flex flex-col gap-8'} ${className}`}>
+  <article data-tilt="2.5" className={`rounded-[40px] p-5 sm:p-9 ${wide ? 'grid grid-cols-1 items-center gap-10 lg:grid-cols-[1fr_1.25fr]' : 'flex flex-col gap-8'} ${className}`}>
     <div>
       <p className="font-bold">{name}</p>
       <h3 className="mt-1 text-[clamp(2rem,3.4vw,3rem)] font-extrabold leading-none tracking-tight">{title}</h3>

@@ -115,7 +115,19 @@ export function Weights() {
     const seen = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) wake.current() })
     seen.observe(box)
     const move = (e: globalThis.PointerEvent) => {
-      if (!grab.current) return
+      if (!grab.current) {
+        // a passing mouse shoves whatever it brushes against
+        if (e.pointerType !== 'mouse' || !visible || !ready || still || Math.abs(e.movementX) + Math.abs(e.movementY) < 3) return
+        const b = box.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top
+        let hit = false
+        for (const w of bodies.current) {
+          const d = Math.hypot(w.x - x, w.y - y)
+          if (!w.on || d > w.r + 46) continue
+          w.vx = Math.max(-1100, Math.min(1100, w.vx + e.movementX * 14)); w.vy = Math.max(-1100, Math.min(1100, w.vy + e.movementY * 10 - 40)); hit = true
+        }
+        if (hit) wake.current()
+        return
+      }
       const b = box.getBoundingClientRect()
       grab.current.x = e.clientX - b.left; grab.current.y = e.clientY - b.top
     }
@@ -134,7 +146,7 @@ export function Weights() {
     wake.current()
   }
   return (
-    <div ref={root} aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+    <div ref={root} data-cursor="Throw" aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
       {SPECS.map(([kind, color, size], i) => (
         <div key={i} ref={(el) => { els.current[i] = el }} onPointerDown={down(i)} className="pointer-events-auto absolute left-0 top-0 cursor-grab rounded-full will-change-transform active:cursor-grabbing [&>svg]:size-full" style={{ width: size, height: size, transform: 'translate(0, -400px)' }}>
           <Shape kind={kind} color={color} size={size} />

@@ -2,14 +2,14 @@ import Link from 'next/link'
 import type { ComponentProps, ReactNode } from 'react'
 
 const BTN = {
-  ink: 'bg-ink text-white hover:bg-ink/85',
-  light: 'bg-white text-ink hover:bg-white/70',
-  lemon: 'bg-lemon text-ink hover:bg-white',
-  outline: 'border-2 border-ink/25 hover:border-ink',
+  ink: 'bg-ink text-white [--fill:#9a7cf5] [--on-fill:#12121a]',
+  light: 'bg-white text-ink [--fill:#12121a] [--on-fill:#fff]',
+  lemon: 'bg-lemon text-ink [--fill:#fff] [--on-fill:#12121a]',
+  outline: 'border-2 border-ink/25 hover:border-ink [--fill:#12121a] [--on-fill:#fff]',
 }
 export type Variant = keyof typeof BTN
 export const btn = (variant: Variant = 'ink', sm = false) =>
-  `inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-bold transition duration-200 active:scale-[.97] ${sm ? 'min-h-11 px-5 text-sm' : 'min-h-14 px-7 text-lg'} ${BTN[variant]}`
+  `btn inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-bold transition duration-200 active:scale-[.97] ${sm ? 'min-h-11 px-5 text-sm' : 'min-h-14 px-7 text-lg'} ${BTN[variant]}`
 
 /** Link styled as a button. The demo is a static file, so it uses a plain anchor. */
 export function LinkBtn({ href, variant, sm, className = '', ...p }: Omit<ComponentProps<'a'>, 'href' | 'ref'> & { href: string; variant?: Variant; sm?: boolean }) {

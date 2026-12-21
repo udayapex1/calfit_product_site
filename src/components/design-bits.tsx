@@ -13,7 +13,7 @@ export function Palette() {
   const copy = async (hex: string) => { try { await navigator.clipboard.writeText(hex); setCopied(hex) } catch { setCopied('') } }
   return (
     <div>
-      <div className="flex flex-col gap-2 lg:h-[420px] lg:flex-row">{COLORS.map(([name, hex, grow, dark]) => (
+      <div data-land data-cursor="Copy" className="flex flex-col gap-2 lg:h-[420px] lg:flex-row">{COLORS.map(([name, hex, grow, dark]) => (
         <button key={hex} type="button" onClick={() => copy(hex)} aria-label={`Copy ${name}, ${hex}`} style={{ background: hex, flexGrow: grow }} className={`flex min-h-20 basis-0 items-end justify-between gap-2 rounded-[28px] p-5 text-left transition-[flex-grow] duration-500 lg:flex-col lg:items-start lg:justify-end lg:hover:grow-[3.4] ${dark ? 'text-white' : ''} ${name === 'Cloud' ? 'border-2 border-line' : ''}`}>
           <span className="text-xl font-extrabold">{name}</span><span className="font-bold tabular-nums">{copied === hex ? 'Copied' : hex}</span>
         </button>

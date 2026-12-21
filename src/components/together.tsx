@@ -4,7 +4,7 @@ import { FriendDemo, LogDemo, RankDemo, RecordChart, ShareCardDemo, SwitchDemo }
 import { LinkBtn } from './ui'
 
 const Card = ({ title, className = '', children }: { title: string; className?: string; children: ReactNode }) => (
-  <article className={`flex flex-col gap-7 rounded-[40px] bg-white p-5 sm:p-8 ${className}`}><h3 className="text-[1.75rem] font-extrabold leading-[1.08] tracking-tight">{title}</h3><div className="mt-auto">{children}</div></article>
+  <article data-tilt="3" className={`flex flex-col gap-7 rounded-[40px] bg-white p-5 sm:p-8 ${className}`}><h3 className="text-[1.75rem] font-extrabold leading-[1.08] tracking-tight">{title}</h3><div className="mt-auto">{children}</div></article>
 )
 
 /** Home page summary of training and friends. The full list is on the features page. */
@@ -12,10 +12,10 @@ export const Together = () => (
   <section id="together" className="bg-sky py-20 lg:py-32">
     <div className="wrap">
       <div className="mb-12 grid items-end gap-6 lg:grid-cols-[1.5fr_1fr]">
-        <h2 className="display text-[clamp(2.75rem,7vw,6.25rem)]">Train together. See yourself get stronger.</h2>
+        <h2 data-title="weigh" className="display text-[clamp(2.75rem,7vw,6.25rem)]">Train together. See yourself get stronger.</h2>
         <p className="max-w-[44ch] text-xl leading-relaxed">Log your workouts, keep your personal records, climb your gym’s leaderboard and cheer on your friends, all in Calfit.</p>
       </div>
-      <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-6">
+      <div data-land className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-6">
         <Card className="lg:col-span-2" title="Log every workout and see your weekly progress."><LogDemo /></Card>
         <Card className="md:col-span-2 md:row-start-1 lg:col-span-4 lg:row-auto" title="Keep personal records, verified by your gym."><div className="grid grid-cols-1 items-center gap-8 sm:grid-cols-2"><RecordChart /><ShareCardDemo /></div></Card>
         <Card className="lg:col-span-2" title="See where you rank in your gym."><RankDemo /></Card>
