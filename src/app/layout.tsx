@@ -3,7 +3,6 @@ import localFont from 'next/font/local'
 import type { ReactNode } from 'react'
 import { Fx, FxGate } from '@/components/fx'
 import { Motion } from '@/components/motion'
-import { Splash } from '@/components/splash'
 import { site } from '@/lib/site'
 import './globals.css'
 
@@ -22,7 +21,7 @@ export const viewport: Viewport = { themeColor: '#f0ebf8' }
 export default function Layout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={urbanist.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
-      <body><FxGate /><Splash /><Motion>{children}</Motion><Fx /></body>
+      <body><FxGate /><Motion>{children}</Motion><Fx /></body>
     </html>
   )
 }

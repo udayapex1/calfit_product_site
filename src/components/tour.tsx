@@ -23,7 +23,7 @@ function LiveScreen({ screen }: { screen: ScreenName }) {
   return (
     <Phone screen={screen}>
       <AnimatePresence initial={false}>
-        <motion.div key={screen} className="absolute inset-0 flex flex-col gap-2.5" initial={{ y: 520 }} animate={{ y: 0 }} exit={{ y: -520 }} transition={{ type: 'spring', stiffness: 130, damping: 20 }}>
+        <motion.div key={screen} className="absolute inset-0 flex flex-col gap-2.5" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.3, ease: 'easeOut' }}>
           {screen === 'circle' ? <CircleScreen inToday={n} /> : SCREENS[screen]}
         </motion.div>
       </AnimatePresence>

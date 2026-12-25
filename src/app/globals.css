@@ -50,27 +50,12 @@
  * Site motion. Things land, they do not fade. Everything here ends on the plain layout, and html[data-fx='on'] is only
  * set when the visitor has not asked for reduced motion (see fx.tsx). Scroll effects are in lib/fx-engine.ts.
  */
-html { --at: .15s; }
-html.lenis { scroll-behavior: auto; } /* Lenis does the gliding */
-html:not([data-intro='done']) { --at: 2.4s; --unseen: 1; } /* wait for the opening logo to lift; it covers the page, so text can be painted early */
-
-.ch { display: inline-block; animation: ch-land .95s both; animation-delay: calc(var(--at) + var(--i) * 24ms); }
-@keyframes ch-land {
-  from { transform: translateY(-75vh) rotate(var(--r)); animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
-  52% { transform: none; animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
-  60% { transform: scale(1.12, .8) translateY(.1em); }
-  76% { transform: translateY(-.13em) rotate(calc(var(--r) * .12)); animation-timing-function: ease-in; }
-  to { transform: none; }
-}
-.enter { animation: enter .9s cubic-bezier(.2, 1.3, .4, 1) both; animation-delay: calc(var(--at) + .55s + var(--n, 0) * .1s); }
-@keyframes enter { from { transform: translateY(70px) rotate(2deg); opacity: var(--unseen, 0); } 30% { opacity: 1; } }
-.enter-phone { animation: enter-phone 1.15s cubic-bezier(.2, 1.15, .35, 1) both; animation-delay: calc(var(--at) + .25s); }
-@keyframes enter-phone { from { transform: translateY(115%) rotate(18deg); } }
-.hero-ring path { stroke-dasharray: 1 2; animation: logo-draw 1.8s cubic-bezier(.5, 0, .2, 1) both; animation-delay: calc(var(--at) + .1s); }
-@media (hover: hover) {
-  html[data-fx='on'] .ch-hop .ch { pointer-events: auto; transition: translate .5s cubic-bezier(.3, 2.2, .5, 1); }
-  html[data-fx='on'] .ch-hop .ch:hover { translate: 0 -.09em; transition-duration: .1s; }
-}
+html { --at: .05s; }
+/* page titles rise once, quickly, as whole lines */
+.ch { display: inline-block; }
+.enter { animation: enter .6s cubic-bezier(.2, .8, .3, 1) both; animation-delay: calc(var(--at) + var(--n, 0) * .08s); }
+@keyframes enter { from { transform: translateY(18px); opacity: 0; } }
+.enter-phone { animation: enter .8s cubic-bezier(.2, .8, .3, 1) both; animation-delay: calc(var(--at) + .2s); }
 /* room for descenders. inline-block, because the negative margins of stacked blocks would collapse and move the page */
 .fx-line-mask { display: inline-block !important; width: 100%; vertical-align: top; padding-block: .16em; margin-block: -.16em; }
 [tabindex='-1']:focus { outline: none; }
@@ -80,16 +65,6 @@ html:not([data-intro='done']) { --at: 2.4s; --unseen: 1; } /* wait for the openi
 .btn::before { content: ''; position: absolute; z-index: -1; left: var(--mx, 50%); top: var(--my, 50%); width: 0; aspect-ratio: 1; border-radius: 50%; background: var(--fill); translate: -50% -50%; transition: width .5s cubic-bezier(.2, .8, .2, 1); }
 @media (hover: hover) { .btn:hover::before { width: 250%; } .btn:hover { color: var(--on-fill); } .btn:hover > svg:last-child:not(:first-child) { translate: 4px 0; } }
 .btn > svg { transition: translate .3s cubic-bezier(.3, 1.8, .5, 1); }
-
-/* cards: lean to the pointer and catch the light */
-.tilting { position: relative; transition: transform .35s cubic-bezier(.2, .8, .2, 1); will-change: transform; }
-.tilting::after { content: ''; position: absolute; inset: 0; z-index: 5; border-radius: inherit; pointer-events: none; background: radial-gradient(circle at var(--mx) var(--my), rgb(255 255 255 / .15), transparent 42%); }
-
-.cursor-dot { position: fixed; left: 0; top: 0; z-index: 95; pointer-events: none; }
-.cursor-dot span { position: absolute; display: grid; place-items: center; width: 12px; height: 12px; border-radius: 99px; background: #6a48dd; border: 2px solid #fff; color: transparent; font-size: 15px; font-weight: 800; translate: -50% -50%; margin: 18px 0 0 16px; overflow: hidden; transition: width .35s cubic-bezier(.3, 1.5, .5, 1), height .35s cubic-bezier(.3, 1.5, .5, 1), margin .3s, background-color .2s, color .2s, opacity .2s; }
-.cursor-dot[data-state='gone'] span { opacity: 0; }
-.cursor-dot[data-state='over'] span { width: 22px; height: 22px; background: #b7a0fb; border-color: #1b1826; }
-.cursor-dot[data-state='label'] span { width: 78px; height: 78px; margin: 0; background: #1b1826; border-color: #1b1826; color: #fff; }
 
 /* header steps aside on the way down, and comes back on the way up or when it is needed */
 .site-header { transition: translate .45s cubic-bezier(.3, 1.1, .4, 1); }
@@ -103,12 +78,6 @@ html[data-nav='down'] .site-header:not(:hover, :has(:focus-visible), :has([aria-
 details::details-content { height: 0; overflow: clip; transition: height .45s cubic-bezier(.3, 1.1, .4, 1), content-visibility .45s allow-discrete; }
 details[open]::details-content { height: auto; }
 
-/* pages with a sideways gallery or stacked cards get extra height only when the engine will use it */
-@media (min-width: 1024px) and (min-height: 700px) {
-  html[data-fx='on'] [data-strip] { height: 260vh; }
-  html[data-fx='on'] [data-strip] > .strip-view { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; }
-  html[data-fx='on'] [data-stack] > * { position: sticky; top: 104px; }
-}
 @supports (animation-timeline: view()) { .word-rise { animation: word-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; } @keyframes word-rise { from { transform: translateY(70%) scale(.9); } } }
 .read-bar { transform-origin: 0 50%; transform: scaleX(0); }
 @supports (animation-timeline: scroll()) { .read-bar { animation: read-bar linear both; animation-timeline: scroll(); } @keyframes read-bar { to { transform: none; } } }
@@ -145,10 +114,6 @@ details[open]::details-content { height: auto; }
 @keyframes logo-breathe { 50% { stroke-dashoffset: -.72; } }
 @media (hover: hover) { .logo-hover:hover .logo-turn { animation: logo-spin .9s cubic-bezier(.5, 0, .15, 1); } }
 
-/* opening screen: hidden by default, and only its own animation makes it visible */
-.splash { visibility: hidden; animation: splash 2.95s backwards; }
-[data-intro='done'] .splash { display: none; }
-@keyframes splash { from, 84% { visibility: visible; transform: none; animation-timing-function: cubic-bezier(.7, 0, .2, 1); } to { visibility: visible; transform: translateY(-101%); } }
 /* the page-change loader waits a beat, so quick changes do not flash */
 .late { animation: late .2s both; }
 @keyframes late { from, 99% { visibility: hidden; } }
