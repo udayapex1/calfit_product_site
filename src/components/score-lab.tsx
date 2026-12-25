@@ -35,11 +35,11 @@ export function ScoreLab() {
       </div>
       <div data-tilt="4" className="on-ink flex flex-col rounded-[40px] bg-ink p-6 text-white sm:p-8">
         <p className="font-bold text-white/75">Calfit Score</p>
-        <p className="display text-[7.5rem] tabular-nums text-lemon"><Num value={score} as="one" /></p>
+        <p className="display text-[7.5rem] tabular-nums text-lav"><Num value={score} as="one" /></p>
         <p role="status" className="mt-2 text-lg font-bold">#{rank} of {rows.length} at Northside Strength</p>
         <ol className="mt-6 space-y-2">
           {rows.map((r, i) => (
-            <motion.li layout key={r.id} transition={{ type: 'spring', stiffness: 260, damping: 26 }} className={`flex items-center gap-3 rounded-full p-1.5 pr-5 ${r.id === 'alex' ? 'bg-lemon text-ink' : 'bg-white/10'}`}>
+            <motion.li layout key={r.id} transition={{ type: 'spring', stiffness: 260, damping: 26 }} className={`flex items-center gap-3 rounded-full p-1.5 pr-5 ${r.id === 'alex' ? 'bg-lav text-ink' : 'bg-white/10'}`}>
               <span className="w-7 text-center font-extrabold">{i + 1}</span><Avatar id={r.id} size={38} /><span className="flex-1 truncate font-bold">{r.name}</span><strong className="tabular-nums">{r.score.toFixed(1)}</strong>
             </motion.li>
           ))}

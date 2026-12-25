@@ -1,5 +1,6 @@
 import { ArrowRight, Play } from 'lucide-react'
 import Link from 'next/link'
+import { CircleDemo, PairStreak } from '@/components/app-demos'
 import { Closing } from '@/components/closing'
 import { Download } from '@/components/download'
 import { Faq } from '@/components/faq'
@@ -13,7 +14,6 @@ import { Phone } from '@/components/phone'
 import { PosterStrip } from '@/components/posters'
 import { Ribbon } from '@/components/ribbon'
 import { Roles } from '@/components/roles'
-import { ScoreLab } from '@/components/score-lab'
 import { Together } from '@/components/together'
 import { Tour } from '@/components/tour'
 import { LinkBtn } from '@/components/ui'
@@ -40,7 +40,7 @@ export default function Home() {
               <p className="enter mt-6 max-w-[34ch] lg:mt-10 text-xl leading-snug lg:text-2xl">The social training app for the gym you already go to.</p>
               <div style={{ '--n': 1.5 } as React.CSSProperties} className="enter pointer-events-auto mt-7 flex w-fit flex-wrap gap-3"><LinkBtn href={demo()}>Try the demo<ArrowRight size={19} /></LinkBtn><LinkBtn variant="light" href="#film"><Play size={17} fill="currentColor" />Watch the film</LinkBtn></div>
             </div>
-            <div data-solid className="absolute -bottom-24 right-[clamp(1.25rem,6vw,7rem)] hidden lg:block"><div className="enter-phone"><div data-depth="-34"><Phone screen="dashboard" /></div></div></div>
+            <div data-solid className="absolute -bottom-24 right-[clamp(1.25rem,6vw,7rem)] hidden lg:block"><div className="enter-phone"><div data-depth="-34"><Phone screen="home" /></div></div></div>
           </div>
         </section>
 
@@ -51,16 +51,17 @@ export default function Home() {
         <Tour />
         <HomeWidgets />
         <Together />
-        <Ribbon className="bg-ink text-lemon" words={['Show up', 'Stack days', 'Stronger together']} />
-        <Ribbon back className="bg-lemon" words={['Your fitness', 'Your people']} />
+        <Ribbon className="bg-ink text-lav" words={['Show up', 'Stack days', 'Stronger together']} />
+        <Ribbon back className="bg-lav" words={['Your fitness', 'Your people']} />
 
-        <section className="bg-page py-20 lg:py-32">
-          <div className="wrap">
-            <Rise className="mb-12 grid items-end gap-6 lg:grid-cols-[1.5fr_1fr]">
-              <h2 data-title="drop" className={H2}>Turning up is worth 25 points. Not 100.</h2>
-              <p className="max-w-[44ch] text-xl leading-relaxed">The scoring formula is public. Move the sliders, or pick a type of member, and see where you would land this week.</p>
+        <section className="bg-app py-20 lg:py-32">
+          <div className="wrap grid items-center gap-14 lg:grid-cols-[1fr_1.1fr]">
+            <Rise>
+              <h2 data-title="drop" className={H2}>The streak nobody wants to break.</h2>
+              <p className="mt-6 max-w-[42ch] text-xl leading-relaxed">Your homie streak grows only on days your whole circle checks in. Miss one, and it’s back to zero for everyone. Try it: tap a face to check someone in, then end the day.</p>
+              <div className="mt-8 max-w-md"><PairStreak /></div>
             </Rise>
-            <ScoreLab />
+            <CircleDemo big />
           </div>
         </section>
 
@@ -71,7 +72,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section data-strip className="bg-mint">
+        <section data-strip className="bg-pale">
           <div className="strip-view overflow-hidden pb-14 pt-20 lg:pt-24">
           <div className="wrap mb-10 flex flex-wrap items-end justify-between gap-6">
             <h2 data-title="swing" className={`${H2} max-w-[14ch]`}>Looks like a gym you’d want to join.</h2>

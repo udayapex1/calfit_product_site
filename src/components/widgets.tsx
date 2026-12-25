@@ -34,7 +34,7 @@ export function SetLogger() {
     <Panel title="Bench Press" className="relative">
       <div role="group" aria-label="Units" className="absolute right-6 top-5 flex gap-1 sm:right-8 sm:top-7">{[false, true].map((x) => <button key={String(x)} type="button" aria-pressed={lb === x} onClick={() => setLb(x)} className={pill(lb === x)}>{x ? 'lb' : 'kg'}</button>)}</div>
       <ul className="space-y-2">{kg.map((w, i) => (
-        <li key={i} className={`flex items-center gap-2 rounded-3xl p-2 pl-4 transition-colors sm:gap-4 ${done[i] ? 'bg-mint' : 'bg-app'}`}>
+        <li key={i} className={`flex items-center gap-2 rounded-3xl p-2 pl-4 transition-colors sm:gap-4 ${done[i] ? 'bg-pale' : 'bg-app'}`}>
           <strong className="whitespace-nowrap">Set {i + 1}</strong>
           <div className="ml-auto flex items-center gap-1">
             <button type="button" aria-label={`Set ${i + 1}: less weight`} onClick={() => setKg(kg.map((x, j) => (j === i ? Math.max(0, x - 2.5) : x)))} className="grid size-11 place-items-center rounded-full bg-white text-xl font-bold">−</button>
@@ -47,8 +47,8 @@ export function SetLogger() {
       ))}</ul>
       <div className="mt-4 flex flex-wrap gap-2">
         <p className="rounded-full bg-ink px-5 py-3 font-bold text-white tabular-nums">Volume {num(kg.reduce((a, w, i) => a + (done[i] ? w * 8 : 0), 0) * k)} {unit}</p>
-        <p className="flex items-center gap-2 rounded-full bg-sun px-5 py-3 font-bold tabular-nums"><Timer size={18} />{rest ? `Rest ${Math.floor(rest / 60)}:${String(rest % 60).padStart(2, '0')}` : 'Tick a set to rest'}</p>
-        <p role="status">{best > 80 && <span className="flex items-center gap-2 rounded-full bg-lemon px-5 py-3 font-bold"><Trophy size={18} />New record: {Math.round(best * k * 2) / 2} {unit}</span>}</p>
+        <p className="flex items-center gap-2 rounded-full bg-pale px-5 py-3 font-bold tabular-nums"><Timer size={18} />{rest ? `Rest ${Math.floor(rest / 60)}:${String(rest % 60).padStart(2, '0')}` : 'Tick a set to rest'}</p>
+        <p role="status">{best > 80 && <span className="flex items-center gap-2 rounded-full bg-lav px-5 py-3 font-bold"><Trophy size={18} />New record: {Math.round(best * k * 2) / 2} {unit}</span>}</p>
       </div>
     </Panel>
   )
@@ -64,8 +64,8 @@ export function Strength() {
       <div role="group" aria-label="Lift" className="flex flex-wrap gap-2">{(Object.keys(LIFTS) as (keyof typeof LIFTS)[]).map((l) => <button key={l} type="button" aria-pressed={l === lift} onClick={() => setLift(l)} className={pill(l === lift)}>{l}</button>)}</div>
       <p className="mt-5 text-lg"><strong className="text-4xl font-extrabold tracking-tight">{hi} kg</strong> estimated 1RM, up {hi - lo} kg</p>
       <svg viewBox="0 0 400 170" role="img" aria-label={`${lift}: ${lo} kg in week 1 to ${hi} kg in week 12`} className="mt-3 w-full overflow-visible">
-        <motion.polyline key={lift} points={pts.map((p) => p.join()).join(' ')} fill="none" stroke="#12121a" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" initial={{ pathLength: 0, pathSpacing: 2 }} whileInView={{ pathLength: 1, pathSpacing: 2 }} viewport={{ once: true }} transition={{ duration: 1.1, ease: 'easeOut' }} />
-        <circle cx={pts[11][0]} cy={pts[11][1]} r="10" fill="#ffe24a" stroke="#12121a" strokeWidth="5" />
+        <motion.polyline key={lift} points={pts.map((p) => p.join()).join(' ')} fill="none" stroke="#1b1826" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" initial={{ pathLength: 0, pathSpacing: 2 }} whileInView={{ pathLength: 1, pathSpacing: 2 }} viewport={{ once: true }} transition={{ duration: 1.1, ease: 'easeOut' }} />
+        <circle cx={pts[11][0]} cy={pts[11][1]} r="10" fill="#b7a0fb" stroke="#1b1826" strokeWidth="5" />
       </svg>
     </Panel>
   )
@@ -87,10 +87,10 @@ export function FeedPost() {
   const [liked, setLiked] = useState(false)
   return (
     <Panel title="Feed">
-      <div className="flex items-center gap-3"><Avatar id="priya" size={48} /><p className="leading-tight"><strong className="block">Priya Nair</strong><span className="text-sm text-mute">Leg Day, 58 min, 7,420 kg</span></p><Tag className="ml-auto bg-lemon">1 PR</Tag></div>
+      <div className="flex items-center gap-3"><Avatar id="priya" size={48} /><p className="leading-tight"><strong className="block">Priya Nair</strong><span className="text-sm text-mute">Leg Day, 58 min, 7,420 kg</span></p><Tag className="ml-auto bg-lav">1 PR</Tag></div>
       <p className="my-4 text-lg">First bodyweight squat for reps. Six months ago the empty bar felt heavy.</p>
       <PostArt n={0} />
-      <button type="button" aria-pressed={liked} aria-label="Like this post" onClick={() => setLiked(!liked)} className={`mt-4 flex min-h-12 items-center gap-2 rounded-full px-5 font-bold tabular-nums transition ${liked ? 'bg-rose' : 'bg-app'}`}><motion.span key={String(liked)} initial={{ scale: liked ? 1.7 : 1 }} animate={{ scale: 1 }}><Heart size={20} fill={liked ? 'currentColor' : 'none'} /></motion.span>{64 + (liked ? 1 : 0)}</button>
+      <button type="button" aria-pressed={liked} aria-label="Like this post" onClick={() => setLiked(!liked)} className={`mt-4 flex min-h-12 items-center gap-2 rounded-full px-5 font-bold tabular-nums transition ${liked ? 'bg-pale' : 'bg-app'}`}><motion.span key={String(liked)} initial={{ scale: liked ? 1.7 : 1 }} animate={{ scale: 1 }}><Heart size={20} fill={liked ? 'currentColor' : 'none'} /></motion.span>{64 + (liked ? 1 : 0)}</button>
       <ul aria-label="Comments" className="mt-5 space-y-3">{POSTS[0].comments.map((c) => <li key={c.by} className="flex items-center gap-3"><Avatar id={c.by} size={40} /><p className="rounded-3xl bg-app px-4 py-2.5"><strong>{byId(c.by).name}</strong> {c.text}</p></li>)}</ul>
     </Panel>
   )
@@ -131,7 +131,7 @@ export function Chat() {
 }
 
 const ART = [['ring', 'orange'], ['dumbbell', 'slate'], ['block', 'violet'], ['ball', 'pink']] as const
-const TONES = ['bg-lemon', 'bg-sky', 'bg-mint', 'bg-sun']
+const TONES = ['bg-lav', 'bg-page', 'bg-pale', 'bg-pale']
 export function Challenges() {
   const [list, setList] = useState(CHALLENGES)
   return (
@@ -153,8 +153,8 @@ export function Challenges() {
 
 export const Formula = () => (
   <Panel title="What the score counts">
-    <div role="img" aria-label={METRICS.map((m) => `${m.label} ${m.weight} percent`).join(', ')} className="flex h-20 gap-1.5">{METRICS.map((m, i) => <div key={m.label} className={`rounded-2xl ${['bg-ink', 'bg-lav', 'bg-sky', 'bg-sun', 'bg-rose', 'bg-lemon'][i]}`} style={{ flex: m.weight }} />)}</div>
-    <ul className="mt-6 grid gap-x-8 gap-y-4 sm:grid-cols-2">{METRICS.map((m, i) => <li key={m.label} className="flex gap-3"><span className={`mt-1 size-4 shrink-0 rounded-full ${['bg-ink', 'bg-lav', 'bg-sky', 'bg-sun', 'bg-rose', 'bg-lemon'][i]}`} /><p><strong>{m.label}, {m.weight}%</strong><span className="block text-mute">{m.note}</span></p></li>)}</ul>
+    <div role="img" aria-label={METRICS.map((m) => `${m.label} ${m.weight} percent`).join(', ')} className="flex h-20 gap-1.5">{METRICS.map((m, i) => <div key={m.label} className={`rounded-2xl ${['bg-ink', 'bg-lav', 'bg-page', 'bg-pale', 'bg-pale', 'bg-lav'][i]}`} style={{ flex: m.weight }} />)}</div>
+    <ul className="mt-6 grid gap-x-8 gap-y-4 sm:grid-cols-2">{METRICS.map((m, i) => <li key={m.label} className="flex gap-3"><span className={`mt-1 size-4 shrink-0 rounded-full ${['bg-ink', 'bg-lav', 'bg-page', 'bg-pale', 'bg-pale', 'bg-lav'][i]}`} /><p><strong>{m.label}, {m.weight}%</strong><span className="block text-mute">{m.note}</span></p></li>)}</ul>
   </Panel>
 )
 

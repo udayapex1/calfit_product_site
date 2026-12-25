@@ -77,7 +77,7 @@ const SECTIONS: Section[] = [
 ]
 
 export default function Privacy() {
-  return <Legal bg="bg-mint" title="Privacy Policy" date="Last updated: 19 December 2026" sections={SECTIONS} intro={<>
+  return <Legal bg="bg-pale" title="Privacy Policy" date="Last updated: 19 December 2026" sections={SECTIONS} intro={<>
 <p>This policy explains what information the CALFIT app ("CALFIT", "we", "us") collects, why, and what you can do about it. CALFIT is operated by Callora, India. If anything here is unclear, write to <a href="mailto:contact@callora.co.in">contact@callora.co.in</a>.</p>
 
 <div className="box">

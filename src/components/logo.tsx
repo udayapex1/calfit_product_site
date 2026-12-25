@@ -2,7 +2,7 @@
  * Mark: an open ring (the club) with one dot completing it (you).
  * The logo-* classes are hooks for the motion in globals.css. Add `logo-loop` for a loading spinner.
  */
-export function Mark({ size = 36, color = '#12121a', dot = '#9a7cf5', className }: { size?: number | string; color?: string; dot?: string; className?: string }) {
+export function Mark({ size = 36, color = '#1b1826', dot = '#b7a0fb', className }: { size?: number | string; color?: string; dot?: string; className?: string }) {
   return (
     <svg width={size} height={size} viewBox="0 0 100 100" role="img" aria-label="Calfit mark" className={`logo-mark shrink-0 overflow-visible ${className ?? ''}`}>
       <g className="logo-turn">
@@ -13,18 +13,18 @@ export function Mark({ size = 36, color = '#12121a', dot = '#9a7cf5', className 
   )
 }
 
-export function Wordmark({ size = 28, color = "#12121a" }: { size?: number | string; color?: string }) {
+export function Wordmark({ size = 28, color = "#1b1826" }: { size?: number | string; color?: string }) {
   return <span className="whitespace-nowrap font-extrabold leading-none" style={{ fontSize: size, color, letterSpacing: '-0.045em' }}>calfit</span>
 }
 
 type LogoProps = { size?: number | string; color?: string; dot?: string }
 
-export const Logo = ({ size = 26, color = '#12121a', dot }: LogoProps) => (
+export const Logo = ({ size = 26, color = '#1b1826', dot }: LogoProps) => (
   <span className="inline-flex items-center gap-[.26em]" style={{ fontSize: size }}><Mark size="1.275em" color={color} dot={dot} /><Wordmark size="1em" color={color} /></span>
 )
 
 /** The logo building itself, once, on mount: dot, ring, shift, wordmark. Ends on exactly the same lockup as Logo. */
-export const LogoPlay = ({ size = 72, color = '#12121a', dot }: LogoProps) => (
+export const LogoPlay = ({ size = 72, color = '#1b1826', dot }: LogoProps) => (
   <span role="img" aria-label="Calfit" className="logo-play inline-flex items-center gap-[.26em]" style={{ fontSize: size }}>
     <Mark size="1.275em" color={color} dot={dot} />
     <span className="logo-word whitespace-nowrap font-extrabold leading-none" style={{ color, letterSpacing: '-0.045em' }}><span>cal</span><span>f</span><span>i</span><span>t</span></span>
@@ -36,7 +36,7 @@ export const Loader = ({ size = 96, label = 'Loading' }: { size?: number; label?
   <span role="status" className="inline-grid"><Mark size={size} dot="#ffffff" className="logo-loop" /><span className="sr-only">{label}</span></span>
 )
 
-export function Emblem({ size = 220, fg = '#12121a', bg = '#ffe24a' }: { size?: number; fg?: string; bg?: string }) {
+export function Emblem({ size = 220, fg = '#1b1826', bg = '#b7a0fb' }: { size?: number; fg?: string; bg?: string }) {
   return (
     <svg width={size} height={size} viewBox="0 0 200 200" role="img" aria-label="Calfit emblem">
       <circle cx="100" cy="100" r="98" fill={bg} />
@@ -57,6 +57,6 @@ export function Emblem({ size = 220, fg = '#12121a', bg = '#ffe24a' }: { size?: 
   )
 }
 
-export const AppIcon = ({ size = 160, bg = '#b7a0fb', fg = '#12121a', dot = '#ffffff' }: { size?: number; bg?: string; fg?: string; dot?: string }) => (
+export const AppIcon = ({ size = 160, bg = '#b7a0fb', fg = '#1b1826', dot = '#ffffff' }: { size?: number; bg?: string; fg?: string; dot?: string }) => (
   <span className="grid place-items-center" style={{ width: size, height: size, background: bg, borderRadius: size * 0.23 }}><Mark size={size * 0.72} color={fg} dot={dot} /></span>
 )

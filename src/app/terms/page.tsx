@@ -54,7 +54,7 @@ const SECTIONS: Section[] = [
 ]
 
 export default function Terms() {
-  return <Legal bg="bg-sky" title="Terms of Service" date="Last updated: 19 December 2026" sections={SECTIONS} intro={<>
+  return <Legal bg="bg-page" title="Terms of Service" date="Last updated: 19 December 2026" sections={SECTIONS} intro={<>
 <p>These terms are an agreement between you and Callora, India ("we", "us"), which operates the CALFIT app. By signing in to CALFIT, you agree to these terms and to our <Link href="/privacy">Privacy Policy</Link>. If you do not agree, please do not use CALFIT.</p>
 </>} />
 }

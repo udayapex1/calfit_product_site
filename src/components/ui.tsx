@@ -2,10 +2,10 @@ import Link from 'next/link'
 import type { ComponentProps, ReactNode } from 'react'
 
 const BTN = {
-  ink: 'bg-ink text-white [--fill:#9a7cf5] [--on-fill:#12121a]',
-  light: 'bg-white text-ink [--fill:#12121a] [--on-fill:#fff]',
-  lemon: 'bg-lemon text-ink [--fill:#fff] [--on-fill:#12121a]',
-  outline: 'border-2 border-ink/25 hover:border-ink [--fill:#12121a] [--on-fill:#fff]',
+  ink: 'bg-ink text-white [--fill:#6a48dd] [--on-fill:#1b1826]',
+  light: 'bg-white text-ink [--fill:#1b1826] [--on-fill:#fff]',
+  lav: 'bg-lav text-ink [--fill:#fff] [--on-fill:#1b1826]',
+  outline: 'border-2 border-ink/25 hover:border-ink [--fill:#1b1826] [--on-fill:#fff]',
 }
 export type Variant = keyof typeof BTN
 export const btn = (variant: Variant = 'ink', sm = false) =>
@@ -14,7 +14,7 @@ export const btn = (variant: Variant = 'ink', sm = false) =>
 /** Link styled as a button. The demo is a static file, so it uses a plain anchor. */
 export function LinkBtn({ href, variant, sm, className = '', ...p }: Omit<ComponentProps<'a'>, 'href' | 'ref'> & { href: string; variant?: Variant; sm?: boolean }) {
   const cls = `${btn(variant, sm)} ${className}`
-  return /^\/(?!demo\.html|film\/)/.test(href) ? <Link href={href} className={cls} {...p} /> : <a href={href} className={cls} {...p} />
+  return /^\/(?!demo\.html|film\/|app(\/|$))/.test(href) ? <Link href={href} className={cls} {...p} /> : <a href={href} className={cls} {...p} />
 }
 
 export const Tag = ({ children, className = 'bg-white/60' }: { children: ReactNode; className?: string }) => (

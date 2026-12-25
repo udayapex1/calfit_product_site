@@ -18,15 +18,15 @@ const m = (id: string, name: string, gym: number, bio: string, followers: number
 
 export const MEMBERS: Member[] = [
   m('alex', 'Alex Morgan', 0, 'Chasing a 100 kg bench. Push, pull, legs, repeat.', 132, 98, 12, 24, ['#b7a0fb', '#e8b796', '#2b2118', 0], [87, 72, 66, 78, 61, 84], [87, 70, 68, 74, 63, 80]),
-  m('priya', 'Priya Nair', 0, 'Runner who discovered barbells.', 418, 203, 31, 27, ['#ffbd59', '#b97a56', '#17120f', 1], [96, 68, 54, 88, 90, 71], [93, 66, 58, 85, 87, 69]),
-  m('marcus', 'Marcus Reed', 0, 'Powerlifting. Slow reps, big plates.', 265, 110, 9, 21, ['#a9caff', '#7a4a33', '#14100e', 2], [74, 94, 97, 70, 52, 68], [78, 92, 95, 72, 55, 70]),
-  m('jo', 'Jo Kim', 1, 'Mobility first, then everything else.', 190, 154, 18, 22, ['#ffa8f5', '#f1c9a5', '#3a2a1e', 3], [90, 58, 41, 82, 77, 89], [88, 60, 45, 79, 74, 91]),
-  m('diego', 'Diego Alvarez', 0, 'Early sessions, strong coffee.', 143, 87, 6, 17, ['#b5ebc3', '#c98e63', '#1d1512', 4], [66, 75, 72, 59, 48, 92], [64, 73, 70, 61, 50, 86]),
-  m('nina', 'Nina Petrova', 2, 'Climber. Pull day is every day.', 356, 241, 22, 25, ['#ffe24a', '#f3d2bb', '#8a4b23', 1], [89, 81, 62, 84, 69, 63], [91, 83, 65, 86, 72, 66]),
-  m('maya', 'Maya Torres', 0, 'Strength coach. Form before load.', 1240, 180, 40, 28, ['#ffa8f5', '#a86b47', '#22150f', 1], [98, 86, 70, 95, 94, 60], [97, 85, 72, 94, 92, 62], 'trainer'),
-  m('sam', 'Sam Carter', 0, 'Powerlifting coach. Ask me about your deadlift.', 870, 132, 25, 26, ['#a9caff', '#eabf9f', '#a5672f', 4], [92, 93, 88, 80, 71, 58], [90, 94, 90, 82, 73, 57], 'trainer'),
-  m('lina', 'Lina Okafor', 1, 'Yoga and recovery coach.', 930, 310, 33, 25, ['#ffbd59', '#6b3f2a', '#100c0a', 3], [95, 61, 38, 91, 96, 65], [94, 62, 40, 90, 95, 67], 'trainer'),
-  m('arjun', 'Arjun Mehta', 2, 'Conditioning coach. HIIT without the ego.', 610, 205, 15, 23, ['#b5ebc3', '#b0754f', '#191310', 2], [85, 70, 57, 93, 80, 74], [84, 71, 60, 90, 82, 73], 'trainer'),
+  m('priya', 'Priya Nair', 0, 'Runner who discovered barbells.', 418, 203, 31, 27, ['#d9ccfd', '#b97a56', '#17120f', 1], [96, 68, 54, 88, 90, 71], [93, 66, 58, 85, 87, 69]),
+  m('marcus', 'Marcus Reed', 0, 'Powerlifting. Slow reps, big plates.', 265, 110, 9, 21, ['#f0ebf8', '#7a4a33', '#14100e', 2], [74, 94, 97, 70, 52, 68], [78, 92, 95, 72, 55, 70]),
+  m('jo', 'Jo Kim', 1, 'Mobility first, then everything else.', 190, 154, 18, 22, ['#d9ccfd', '#f1c9a5', '#3a2a1e', 3], [90, 58, 41, 82, 77, 89], [88, 60, 45, 79, 74, 91]),
+  m('diego', 'Diego Alvarez', 0, 'Early sessions, strong coffee.', 143, 87, 6, 17, ['#d9ccfd', '#c98e63', '#1d1512', 4], [66, 75, 72, 59, 48, 92], [64, 73, 70, 61, 50, 86]),
+  m('nina', 'Nina Petrova', 2, 'Climber. Pull day is every day.', 356, 241, 22, 25, ['#b7a0fb', '#f3d2bb', '#8a4b23', 1], [89, 81, 62, 84, 69, 63], [91, 83, 65, 86, 72, 66]),
+  m('maya', 'Maya Torres', 0, 'Strength coach. Form before load.', 1240, 180, 40, 28, ['#d9ccfd', '#a86b47', '#22150f', 1], [98, 86, 70, 95, 94, 60], [97, 85, 72, 94, 92, 62], 'trainer'),
+  m('sam', 'Sam Carter', 0, 'Powerlifting coach. Ask me about your deadlift.', 870, 132, 25, 26, ['#f0ebf8', '#eabf9f', '#a5672f', 4], [92, 93, 88, 80, 71, 58], [90, 94, 90, 82, 73, 57], 'trainer'),
+  m('lina', 'Lina Okafor', 1, 'Yoga and recovery coach.', 930, 310, 33, 25, ['#d9ccfd', '#6b3f2a', '#100c0a', 3], [95, 61, 38, 91, 96, 65], [94, 62, 40, 90, 95, 67], 'trainer'),
+  m('arjun', 'Arjun Mehta', 2, 'Conditioning coach. HIIT without the ego.', 610, 205, 15, 23, ['#d9ccfd', '#b0754f', '#191310', 2], [85, 70, 57, 93, 80, 74], [84, 71, 60, 90, 82, 73], 'trainer'),
 ]
 export const byId = (id: string) => MEMBERS.find((x) => x.id === id) ?? MEMBERS[0]
 

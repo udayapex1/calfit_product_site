@@ -33,14 +33,14 @@ export default function Design() {
           <div data-land className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             <div className="grid min-h-64 place-items-center rounded-[36px] bg-white sm:col-span-2"><Logo size={72} /></div>
             <div className="grid min-h-64 place-items-center rounded-[36px] bg-ink"><Emblem size={200} /></div>
-            <div className="flex min-h-64 flex-wrap items-center justify-center gap-4 rounded-[36px] bg-page p-6"><AppIcon size={96} /><AppIcon size={96} bg="#12121a" fg="#ffffff" dot="#ffe24a" /><AppIcon size={96} bg="#ffbd59" dot="#12121a" /></div>
+            <div className="flex min-h-64 flex-wrap items-center justify-center gap-4 rounded-[36px] bg-page p-6"><AppIcon size={96} /><AppIcon size={96} bg="#1b1826" fg="#ffffff" dot="#b7a0fb" /><AppIcon size={96} bg="#d9ccfd" dot="#1b1826" /></div>
           </div>
-          <div className="mb-10 mt-24 grid items-end gap-6 lg:grid-cols-[1.4fr_1fr]"><h2 className={H2}>Colour in whole blocks.</h2><p className="max-w-[42ch] text-xl leading-relaxed">Each card owns one flat pastel and all text stays ink, so every pairing is easy to read. Select a colour to copy it.</p></div>
+          <div className="mb-10 mt-24 grid items-end gap-6 lg:grid-cols-[1.4fr_1fr]"><h2 className={H2}>Ink, cream and lavender.</h2><p className="max-w-[42ch] text-xl leading-relaxed">The same colours as the app. Violet is for small accents, and text stays ink on every light colour, so each pairing is easy to read. Select a colour to copy it.</p></div>
           <Palette />
         </div>
       </section>
 
-      <section className="overflow-hidden bg-sun py-20 lg:py-28">
+      <section className="overflow-hidden bg-pale py-20 lg:py-28">
         <div className="wrap">
           <p aria-hidden="true" data-weigh className="display -ml-[0.04em] text-[clamp(5rem,22vw,20rem)]">Urbanist</p>
           <div className="mt-8 grid gap-8 lg:grid-cols-[1.4fr_1fr]">
@@ -53,18 +53,18 @@ export default function Design() {
       <section className="bg-app py-20 lg:py-28">
         <div className="wrap">
           <div className="mb-12 grid items-end gap-6 lg:grid-cols-[1.4fr_1fr]"><h2 data-title="swing" className={H2}>Weights you could squeeze.</h2><p className="max-w-[42ch] text-xl leading-relaxed">Gym kit redrawn as soft objects with one light source. They are vector drawings, so they stay sharp at any size.</p></div>
-          <ul data-land className="flex flex-wrap items-end justify-around gap-8 rounded-[44px] bg-mint px-6 py-14">{SHAPES.map(([k, c, s]) => <li key={k + c} className="transition-transform duration-300 hover:-translate-y-4 max-sm:w-[36%] max-sm:[&>svg]:h-auto max-sm:[&>svg]:w-full"><Shape kind={k} color={c} size={s} /></li>)}</ul>
+          <ul data-land className="flex flex-wrap items-end justify-around gap-8 rounded-[44px] bg-pale px-6 py-14">{SHAPES.map(([k, c, s]) => <li key={k + c} className="transition-transform duration-300 hover:-translate-y-4 max-sm:w-[36%] max-sm:[&>svg]:h-auto max-sm:[&>svg]:w-full"><Shape kind={k} color={c} size={s} /></li>)}</ul>
         </div>
       </section>
 
-      <section className="overflow-hidden bg-sky py-20 lg:py-28">
-        <div className="wrap"><h2 data-title="roll" className={`${H2} mb-12 max-w-[12ch]`}>Four screens, one habit.</h2></div>
-        <div data-land role="group" aria-label="App screens" tabIndex={0} className="flex gap-6 overflow-x-auto overflow-y-hidden px-[clamp(1.25rem,4vw,3rem)] pb-12 [scrollbar-color:#12121a_transparent] xl:justify-center">{(['dashboard', 'tracker', 'feed', 'board'] as const).map((s, i) => <div key={s} className={i % 2 ? 'xl:pt-16' : ''}><div data-tilt="14" className="rounded-[46px]"><Phone screen={s} /></div></div>)}</div>
+      <section className="overflow-hidden bg-page py-20 lg:py-28">
+        <div className="wrap"><h2 data-title="roll" className={`${H2} mb-12 max-w-[12ch]`}>Five screens, one habit.</h2></div>
+        <div data-land role="group" aria-label="App screens" tabIndex={0} className="flex gap-6 overflow-x-auto overflow-y-hidden px-[clamp(1.25rem,4vw,3rem)] pb-12 [scrollbar-color:#1b1826_transparent] xl:justify-center">{(['home', 'scan', 'circle', 'aura', 'community'] as const).map((s, i) => <div key={s} className={i % 2 ? 'xl:pt-16' : ''}><div data-tilt="14" className="rounded-[46px]"><Phone screen={s} /></div></div>)}</div>
       </section>
 
       <section className="on-ink bg-ink py-20 text-white lg:py-28">
         <div className="wrap">
-          <div className="mb-12 grid items-end gap-6 lg:grid-cols-[1.4fr_1fr]"><h2 data-title="drop" className={H2}>Things land. They don’t fade.</h2><div><p className="max-w-[42ch] text-xl leading-relaxed text-white/80">Motion has weight: objects drop, settle and stop. With reduced motion switched on, you get the finished frame.</p><LinkBtn variant="lemon" sm href="/film/calfit-film.mp4" download className="mt-5"><Download size={17} />Download the film (MP4)</LinkBtn></div></div>
+          <div className="mb-12 grid items-end gap-6 lg:grid-cols-[1.4fr_1fr]"><h2 data-title="drop" className={H2}>Things land. They don’t fade.</h2><div><p className="max-w-[42ch] text-xl leading-relaxed text-white/80">Motion has weight: objects drop, settle and stop. With reduced motion switched on, you get the finished frame.</p><LinkBtn variant="lav" sm href="/film/calfit-film.mp4" download className="mt-5"><Download size={17} />Download the film (MP4)</LinkBtn></div></div>
           <div data-grow><video controls loop preload="none" playsInline poster="/film/poster.jpg" width={1920} height={1080} aria-label="Calfit brand film, 40 seconds, with instrumental music" className="h-auto w-full rounded-[clamp(20px,3vw,44px)]"><source src="/film/calfit-film.mp4" type="video/mp4" /></video></div>
         </div>
       </section>

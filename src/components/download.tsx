@@ -15,7 +15,7 @@ const GLYPHS: Record<string, string> = {
 // One install: the ring loads, a dot jumps from the store card and completes it, the app opens, then closes.
 const PHASES = { load: ['fly', 1250], fly: ['open', 780], open: ['close', 3300], close: ['load', 750] } as const
 type Phase = keyof typeof PHASES
-const SCREEN: ScreenName[] = ['dashboard', 'feed', 'board']
+const SCREEN: ScreenName[] = ['home', 'community', 'aura']
 const ICON = { x: 131, y: 236 } // centre of the app icon on the 262 x 562 screen
 const RING = 'M78.3 46.5A32 32 0 1 1 53.5 21.2'
 const LAND = { type: 'spring', stiffness: 150, damping: 13 } as const
@@ -25,7 +25,7 @@ function Store({ id, name, by, url, active }: { id: string; name: string; by: st
     <motion.svg data-glyph={id} viewBox="0 0 24 24" aria-hidden="true" className="size-9 shrink-0 fill-current" animate={active ? { scale: [1, 0.75, 1.3, 1], rotate: [0, 0, -12, 0] } : { scale: 1, rotate: 0 }} transition={{ duration: 0.65, delay: active ? 0.85 : 0 }}><path d={GLYPHS[id]} /></motion.svg>
     <span className="min-w-0 flex-1 leading-tight"><span className="block text-sm font-bold opacity-80">{url ? 'Get it on' : 'Coming soon'}</span><span className="block text-2xl font-extrabold tracking-tight">{name}</span>{by && <span className="block text-sm font-bold opacity-80">{by}</span>}</span>
   </>
-  const cls = `flex h-full min-h-24 items-center gap-4 rounded-[28px] px-6 py-4 transition duration-300 ${active ? '-translate-y-1.5 shadow-[0_0_0_4px_#12121a,0_18px_30px_rgba(18,18,26,.18)]' : ''}`
+  const cls = `flex h-full min-h-24 items-center gap-4 rounded-[28px] px-6 py-4 transition duration-300 ${active ? '-translate-y-1.5 shadow-[0_0_0_4px_#1b1826,0_18px_30px_rgba(18,18,26,.18)]' : ''}`
   return url
     ? <a href={url} target="_blank" rel="noopener noreferrer" className={`${cls} bg-ink text-white hover:-translate-y-1.5 active:scale-[.98]`}>{inner}<ArrowUpRight size={22} aria-hidden="true" /><span className="sr-only">(opens in a new tab)</span></a>
     : <div className={`${cls} bg-white`}>{inner}</div>
@@ -37,16 +37,16 @@ function Installer({ phase, screen }: { phase: Phase; screen: ScreenName }) {
   return (
     <PhoneFrame label="Calfit installing and opening on a phone">
       <div className="absolute inset-0 bg-page">
-        <div className="absolute inset-x-6 top-16 grid grid-cols-4 gap-3">{['bg-sky', 'bg-white', 'bg-rose', 'bg-mint'].map((c) => <span key={c} className={`aspect-square rounded-2xl ${c}`} />)}</div>
+        <div className="absolute inset-x-6 top-16 grid grid-cols-4 gap-3">{['bg-page', 'bg-white', 'bg-pale', 'bg-pale'].map((c) => <span key={c} className={`aspect-square rounded-2xl ${c}`} />)}</div>
         <motion.div className="absolute size-32 rounded-[34px] bg-lav shadow-[0_14px_26px_rgba(18,18,26,.2)]" style={{ left: ICON.x - 64, top: ICON.y - 64 }} animate={phase === 'open' ? { scale: [1, 1.18, 0.93, 1] } : { scale: 1 }} transition={{ duration: 0.4 }}>
           <svg viewBox="0 0 100 100" className="size-full p-3">
-            <path d={RING} transform="rotate(4 50 52)" fill="none" stroke="#12121a" strokeOpacity=".16" strokeWidth="17" strokeLinecap="round" />
-            <motion.path d={RING} transform="rotate(4 50 52)" fill="none" stroke="#12121a" strokeWidth="17" strokeLinecap="round" initial={false} animate={phase === 'load' ? { pathLength: [0.02, 0.35, 0.5, 1], pathSpacing: 2 } : { pathLength: 1, pathSpacing: 2 }} transition={{ duration: phase === 'load' ? 1.2 : 0, times: [0, 0.35, 0.6, 1] }} />
+            <path d={RING} transform="rotate(4 50 52)" fill="none" stroke="#1b1826" strokeOpacity=".16" strokeWidth="17" strokeLinecap="round" />
+            <motion.path d={RING} transform="rotate(4 50 52)" fill="none" stroke="#1b1826" strokeWidth="17" strokeLinecap="round" initial={false} animate={phase === 'load' ? { pathLength: [0.02, 0.35, 0.5, 1], pathSpacing: 2 } : { pathLength: 1, pathSpacing: 2 }} transition={{ duration: phase === 'load' ? 1.2 : 0, times: [0, 0.35, 0.6, 1] }} />
             <circle data-dot cx="76" cy="24" r="13" fill="#fff" opacity={whole ? 1 : 0} />
           </svg>
         </motion.div>
         <p className="absolute inset-x-0 text-center text-lg font-extrabold" style={{ top: ICON.y + 76 }}>calfit</p>
-        <div className="absolute inset-x-4 bottom-4 grid grid-cols-4 gap-3 rounded-[28px] bg-white/60 p-3">{['bg-sun', 'bg-ink', 'bg-lemon', 'bg-sky'].map((c) => <span key={c} className={`aspect-square rounded-2xl ${c}`} />)}</div>
+        <div className="absolute inset-x-4 bottom-4 grid grid-cols-4 gap-3 rounded-[28px] bg-white/60 p-3">{['bg-pale', 'bg-ink', 'bg-lav', 'bg-page'].map((c) => <span key={c} className={`aspect-square rounded-2xl ${c}`} />)}</div>
       </div>
       <motion.div className="absolute inset-0" initial={false} animate={{ clipPath: `circle(${phase === 'open' ? 620 : 0}px at ${ICON.x}px ${ICON.y}px)` }} transition={phase === 'open' ? { duration: 0.6, delay: 0.32, ease: [0.5, 0, 0.2, 1] } : { duration: phase === 'close' ? 0.45 : 0, ease: [0.6, 0, 0.3, 1] }}>
         <AppBody screen={screen} />
@@ -97,7 +97,7 @@ export function Download() {
   const enter = (rotate: number) => (seen || arrived.current || still ? { y: 0, rotate } : undefined)
 
   return (
-    <section ref={root} id="download" data-step={`${i}-${phase}`} className="relative overflow-hidden bg-lemon">
+    <section ref={root} id="download" data-step={`${i}-${phase}`} className="relative overflow-hidden bg-lav">
       <div className="wrap grid gap-12 pt-20 lg:grid-cols-[1.25fr_1fr] lg:pt-28">
         <div className="relative z-10 lg:pb-28">
           <h2 data-title="none" className="display text-[clamp(2.75rem,7vw,6.25rem)]">{['Android', 'or iPhone.', 'Same crew.'].map((l, n) => <motion.span key={l} className="block origin-left" initial={{ y: 90, rotate: 5 }} whileInView={{ y: 0, rotate: 0 }} viewport={{ once: true }} transition={{ ...LAND, delay: n * 0.09 }}>{l}{' '}</motion.span>)}</h2>
@@ -117,7 +117,7 @@ export function Download() {
           <motion.svg aria-hidden="true" viewBox="0 0 100 100" className="absolute left-1/2 top-1/2 -ml-[430px] -mt-[430px] size-[860px] max-sm:-ml-[300px] max-sm:-mt-[260px] max-sm:size-[600px]" style={{ rotate: spin }}><path d={RING} fill="none" stroke="#fff" strokeOpacity=".5" strokeWidth="13" strokeLinecap="round" /></motion.svg>
           <motion.div aria-hidden="true" style={{ y: drift }} className="absolute left-1/2 top-16 -ml-[235px] max-sm:-ml-[205px] lg:top-28">
             <motion.div initial={{ y: 760, rotate: -30 }} animate={enter(-7)} transition={{ type: 'spring', stiffness: 75, damping: 11 }}>
-              <motion.div animate={running && phase === 'open' ? { rotate: [0, -4, 1.5, 0], x: [0, -14, 4, 0] } : { rotate: 0, x: 0 }} transition={{ duration: 0.7 }}><Phone screen="tracker" /></motion.div>
+              <motion.div animate={running && phase === 'open' ? { rotate: [0, -4, 1.5, 0], x: [0, -14, 4, 0] } : { rotate: 0, x: 0 }} transition={{ duration: 0.7 }}><Phone screen="circle" /></motion.div>
             </motion.div>
           </motion.div>
           <div className="absolute left-1/2 top-0 -ml-[45px] max-sm:-ml-[75px]">

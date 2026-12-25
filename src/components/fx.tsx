@@ -9,7 +9,7 @@ import { Loader } from './logo'
 const DECIDE = `(function(){var n=navigator,c=n.connection||{};if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!c.saveData&&(n.hardwareConcurrency||4)>2&&location.pathname!=='/film')document.documentElement.dataset.fx='on'})()`
 export const FxGate = () => <InlineScript html={DECIDE} />
 
-const TINT: Record<string, string> = { '/': '#b7a0fb', '/gyms': '#ffbd59', '/features': '#ffa8f5', '/design': '#ffe24a', '/privacy': '#b5ebc3', '/terms': '#a9caff' }
+const TINT: Record<string, string> = { '/': '#b7a0fb', '/gyms': '#d9ccfd', '/features': '#d9ccfd', '/design': '#b7a0fb', '/privacy': '#d9ccfd', '/terms': '#f0ebf8' }
 const on = () => document.documentElement.dataset.fx === 'on'
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
@@ -94,7 +94,7 @@ export function Fx() {
       e.preventDefault()
       closed.current = true
       lenis.current?.stop()
-      el.style.visibility = 'visible'; el.style.background = TINT[to.pathname] ?? '#e4dcfb'
+      el.style.visibility = 'visible'; el.style.background = TINT[to.pathname] ?? '#f0ebf8'
       const rise = el.animate([{ transform: 'translateY(101%)', borderRadius: '50% 50% 0 0 / 18vh 18vh 0 0' }, { transform: 'translateY(0)', borderRadius: '0' }], { duration: 480, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'forwards' })
       router.prefetch(to.pathname)
       await Promise.race([rise.finished, wait(700)]).catch(() => {})

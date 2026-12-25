@@ -2,30 +2,29 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight, Check } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
-import { demo } from '@/lib/site'
-import { Phone, SCREENS, Tracker, type ScreenName } from './phone'
+import { CircleScreen, Phone, SCREENS, type ScreenName } from './phone'
 import { LinkBtn } from './ui'
 
 const CHAPTERS: { screen: ScreenName; bg: string; tone: string; title: string; text: string; points: string[]; to: string; cta: string }[] = [
-  { screen: 'dashboard', bg: '#ffe24a', tone: 'max-lg:bg-lemon', title: 'Open it. Know what today is.', text: 'Your plan, your class and your streak sit on one screen, so deciding what to do takes less time than finding a locker.', points: ['Today’s workout from your coach', 'One-tap check-in at your gym', 'Streaks that count short sessions too'], to: '/app', cta: 'Open the dashboard' },
-  { screen: 'tracker', bg: '#a9caff', tone: 'max-lg:bg-sky', title: 'Tick a set. The rest is automatic.', text: 'Marking a set done starts your rest timer, adds up your volume and checks for a personal record.', points: ['Sets, reps and weight in kg or lb', 'Rest timer that starts itself', 'Records and history for every lift'], to: '/workout', cta: 'Log a workout' },
-  { screen: 'feed', bg: '#ffbd59', tone: 'max-lg:bg-sun', title: 'The people who notice when you skip.', text: 'A feed made of real training: sessions, records and streaks from the members you share a floor with.', points: ['Share a workout summary or a photo', 'Comment, cheer and message', 'Follow friends at other gyms'], to: '/feed', cta: 'Open the feed' },
-  { screen: 'board', bg: '#b7a0fb', tone: 'max-lg:bg-lav', title: 'A leaderboard beginners can climb.', text: 'You are scored on progress against your own past, so a first-year lifter can outrank the strongest person in the room.', points: ['Weekly and monthly boards', 'Your gym, your friends or everyone', 'Opt out at any time'], to: '/leaderboard', cta: 'See the board' },
+  { screen: 'home', bg: '#b7a0fb', tone: 'max-lg:bg-lav', title: 'Open it. See who’s in.', text: 'Your streak, this week and your gym friends’ stories sit on one screen. The ring round each face shows their week of check-ins.', points: ['Your streak and this week at a glance', 'Stories from your gym friends, gone in 24 hours', 'Check in straight from your streak card'], to: '#feed', cta: 'See the feed' },
+  { screen: 'scan', bg: '#f0ebf8', tone: 'max-lg:bg-page', title: 'Hold. Scan. You’re in.', text: 'Hold the centre button to scan the code at the front desk, or just tap your phone on the gym tag. One check-in a day, from any screen.', points: ['The code at the desk changes every 30 seconds', 'Tap the gym tag, even with the app closed', 'Only real gym check-ins count'], to: '#check-in', cta: 'How check-in works' },
+  { screen: 'circle', bg: '#d9ccfd', tone: 'max-lg:bg-pale', title: 'Everyone in. Plus one.', text: 'Add your homies to your circle. The ring fills as each of you checks in, and your homie streak goes up only on days everyone came.', points: ['Poke anyone who isn’t in yet', 'One miss and it goes back to zero', 'Days the gym is closed are safe'], to: '#circle', cta: 'Meet the circle' },
+  { screen: 'aura', bg: '#b7a0fb', tone: 'max-lg:bg-lav', title: 'Boards where every size can win.', text: 'Aura ranks your gym, your city or your friends by streak, strength, volume or check-ins. Strength is adjusted for body weight.', points: ['See how far behind the next person you are', 'Strength counts verified lifts only', 'City, strength and volume boards are opt-in'], to: '#aura', cta: 'Explore Aura' },
 ]
 
 function LiveScreen({ screen }: { screen: ScreenName }) {
-  const [done, setDone] = useState(0)
+  const [n, setN] = useState(1)
   useEffect(() => {
-    if (screen !== 'tracker') return
-    setDone(0)
-    const t = setInterval(() => setDone((d) => { if (d >= 3) clearInterval(t); return Math.min(4, d + 1) }), 900)
+    if (screen !== 'circle') return
+    setN(1)
+    const t = setInterval(() => setN((d) => { if (d >= 4) clearInterval(t); return Math.min(5, d + 1) }), 1100)
     return () => clearInterval(t)
   }, [screen])
   return (
     <Phone screen={screen}>
       <AnimatePresence initial={false}>
         <motion.div key={screen} className="absolute inset-0 flex flex-col gap-2.5" initial={{ y: 520 }} animate={{ y: 0 }} exit={{ y: -520 }} transition={{ type: 'spring', stiffness: 130, damping: 20 }}>
-          {screen === 'tracker' ? <Tracker done={done} /> : SCREENS[screen]}
+          {screen === 'circle' ? <CircleScreen inToday={n} /> : SCREENS[screen]}
         </motion.div>
       </AnimatePresence>
     </Phone>
@@ -49,7 +48,7 @@ export function Tour() {
               <h2 className="display max-w-[12ch] text-[clamp(2.75rem,6vw,5.5rem)]">{c.title}</h2>
               <p className="mt-6 max-w-[46ch] text-xl leading-relaxed">{c.text}</p>
               <ul data-land="side" className="mt-6 space-y-2.5">{c.points.map((p) => <li key={p} className="flex items-center gap-3 text-lg font-bold"><span className="grid size-7 shrink-0 place-items-center rounded-full bg-ink text-white"><Check size={15} strokeWidth={3} /></span>{p}</li>)}</ul>
-              <div className="mt-9"><LinkBtn href={demo(c.to)}>{c.cta}<ArrowRight size={19} /></LinkBtn></div>
+              <div className="mt-9"><LinkBtn href={'/features' + c.to}>{c.cta}<ArrowRight size={19} /></LinkBtn></div>
               <div className="mt-12 flex justify-center lg:hidden"><div data-rise><Phone screen={c.screen} /></div></div>
             </article>
           ))}

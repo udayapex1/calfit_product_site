@@ -11,7 +11,9 @@ Product site for Calfit, built with Next.js (App Router), Tailwind CSS, Framer M
 | `/privacy` | Privacy policy |
 | `/terms` | Terms of service |
 | `/delete-account` | Account deletion steps, for the store listings |
-| `/demo.html` | The interactive product demo, rebranded |
+| `/try` | The real app (`public/app`) in a phone frame, on sample data |
+| `/app` | The same app, full screen |
+| `/demo.html` | The old product demo. Nothing links to it any more |
 | `/film` | Bare stage used to render the film (not indexed) |
 
 ## Run
@@ -29,6 +31,12 @@ Product site for Calfit, built with Next.js (App Router), Tailwind CSS, Framer M
 Things land, they do not fade. Page titles use `Headline` (CSS only). Scroll effects are set with `data-` attributes, listed at the top of `src/lib/fx-engine.ts`: for example `data-title="drop"` on a heading, `data-land` on a list, `data-tilt="8"` on a card, `data-cursor="Look"` for a cursor label. `src/components/fx.tsx` holds the page curtain, magnetic buttons and cursor.
 
 All of it is off with reduced motion, data saver or a two-core device, and on `/film`. Nothing is hidden while it waits, so the pages read fine without JavaScript.
+
+## The app on the site
+
+The site follows the app in `../calfit-code`: its colours (ink, cream, lavender, pale, soft and violet, from `src/kit.tsx`), its screens and its rules. The phones are drawn in `src/components/phone.tsx` and the working demos are in `src/components/app-demos.tsx`. When the app changes, check those two files and the features page.
+
+`public/app` is the app itself, built for the web. It runs on its sample data (gym code `IRON24`) because it has no server address. To rebuild it, copy `../calfit-code` somewhere else, add `experiments: { baseUrl: '/app' }` to the copy's `app.config.js`, run `npm ci` and `npx expo export -p web`, then replace `public/app` with the `dist` folder. `next.config.ts` sends every path under `/app` to its `index.html`.
 
 ## Before launch
 

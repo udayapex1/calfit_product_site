@@ -10,6 +10,6 @@ addEventListener('click',skip,{once:true});addEventListener('keydown',skip,{once
 export const Splash = () => (
   <>
     <InlineScript html={ONCE} />
-    <div aria-hidden="true" className="splash fixed inset-0 z-[100] grid place-items-center bg-[#d4ccee]"><LogoPlay size="clamp(4rem, 9vw, 7.5rem)" dot="#ffffff" /></div>
+    <div aria-hidden="true" className="splash fixed inset-0 z-[100] grid place-items-center bg-[#b7a0fb]"><LogoPlay size="clamp(4rem, 9vw, 7.5rem)" dot="#ffffff" /></div>
   </>
 )

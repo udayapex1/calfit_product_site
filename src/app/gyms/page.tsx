@@ -8,7 +8,7 @@ import { Rise } from '@/components/motion'
 import { PageShell } from '@/components/page-shell'
 import { Ribbon } from '@/components/ribbon'
 import { LinkBtn } from '@/components/ui'
-import { demo, gymWhatsapp } from '@/lib/site'
+import { gymWhatsapp, site } from '@/lib/site'
 
 export const metadata: Metadata = { title: 'For gyms', description: 'QR check-in, a fee book, member import and trainer plans. Calfit helps gyms run their day without the paper register.' }
 
@@ -16,30 +16,30 @@ const H2 = 'display text-[clamp(2.75rem,6.5vw,6rem)]'
 const chat = gymWhatsapp && `https://wa.me/${gymWhatsapp}?text=${encodeURIComponent('Hi, I run a gym and would like a demo of Calfit.')}`
 const Action = () => chat
   ? <LinkBtn href={chat}><MessageCircle size={19} />Book a demo on WhatsApp</LinkBtn>
-  : <LinkBtn href={demo('/gym')}>Try the gym dashboard<ArrowRight size={19} /></LinkBtn>
+  : <LinkBtn href={`mailto:${site.email}?subject=${encodeURIComponent('Calfit for my gym')}`}>Ask us for a demo<ArrowRight size={19} /></LinkBtn>
 const STEPS = [
-  ['Import your list', 'Bring in the names and phone numbers you already have.', 'bg-lemon'],
-  ['Add your trainers', 'Choose who gets access. They share workout and diet plans with members.', 'bg-rose'],
-  ['Put up the QR code', 'Members sign in with Google, scan at the door and start training.', 'bg-mint'],
+  ['Import your list', 'Bring in the names and phone numbers you already have.', 'bg-lav'],
+  ['Add your trainers', 'Choose who gets access. They share workout and diet plans with members.', 'bg-pale'],
+  ['Put up the code and the tag', 'Members enter your gym code, then scan the desk screen or tap the tag at the door.', 'bg-pale'],
 ] as const
 const BACK = [
   ['Verify lifts', 'Approve or decline members’ records in the app, so the leaderboard means something.'],
-  ['Join requests on your phone', 'Owners get a notification when someone asks to join.'],
-  ['Automatic receipts', 'Members get a notification and an email when you record their payment.'],
-  ['Notices that get read', 'Members get a notification, and pinned notices also go out by email.'],
+  ['Closed days keep streaks safe', 'Mark the days you’re closed. Nobody’s streak breaks because the doors were locked.'],
+  ['Your gym’s community', 'Every member joins it. Post to everyone, and choose whether members can chat.'],
+  ['Notices that get read', 'Post a notice to everyone or to one member. It waits for them in the app.'],
 ] as const
 const SEES = ['Names of your members', 'Check-ins at your gym', 'Fees and payments you record', 'Plans your trainers share']
-const NOT = ['What members do at other gyms', 'Where members are', 'Their Google password']
+const NOT = ['What members do at other gyms', 'Where members are', 'Their body weight']
 
 export default function Gyms() {
   return (
-    <PageShell bg="bg-sun">
-      <section data-depth-root className="relative overflow-hidden bg-sun pb-20 pt-14 lg:pb-28 lg:pt-24">
+    <PageShell bg="bg-pale">
+      <section data-depth-root className="relative overflow-hidden bg-pale pb-20 pt-14 lg:pb-28 lg:pt-24">
         <div aria-hidden="true" className="absolute -right-16 top-8 max-lg:hidden"><div className="enter-phone"><div data-depth="-60"><div data-spin="50"><Shape kind="dumbbell" color="slate" size={520} rotate={-24} /></div></div></div></div>
         <div aria-hidden="true" className="absolute bottom-10 right-[26rem] max-lg:hidden"><div className="enter-phone"><div data-depth="110"><Shape kind="ring" color="yellow" size={170} /></div></div></div>
         <div className="wrap relative">
           <Headline text="Put the paper register away." className="max-w-[9ch] text-[clamp(3.25rem,9vw,8.5rem)]" />
-          <p className="enter mt-7 max-w-[40ch] text-xl leading-relaxed">Check-ins, fees, members and trainer plans in one app that your members carry too.</p>
+          <p className="enter mt-7 max-w-[40ch] text-xl leading-relaxed">Check-ins, fees, members, notices and trainer plans, with an app your members actually open every day.</p>
           <div style={{ '--n': 1 } as React.CSSProperties} className="enter mt-9 flex flex-wrap gap-3"><Action /><LinkBtn variant="light" href="#fees">See how it works</LinkBtn></div>
         </div>
       </section>
@@ -59,13 +59,13 @@ export default function Gyms() {
         <div className="wrap grid items-center gap-12 lg:grid-cols-2">
           <QrCheckIn />
           <div className="max-lg:order-first">
-            <h2 data-title="roll" className={H2}>One scan at the door.</h2>
-            <p className="mt-6 max-w-[42ch] text-xl leading-relaxed">Members scan the code at your gym. Their phone confirms they are actually there, so nobody checks in from the sofa.</p>
+            <h2 data-title="roll" className={H2}>One scan, or one tap.</h2>
+            <p className="mt-6 max-w-[42ch] text-xl leading-relaxed">The code on your desk screen changes every 30 seconds, and the tag at the door signs every tap. A photo of the code or a copied link gets nobody in from the sofa.</p>
           </div>
         </div>
       </section>
 
-      <section className="bg-mint py-20 lg:py-28">
+      <section className="bg-pale py-20 lg:py-28">
         <div className="wrap grid items-center gap-12 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
           <div>
             <h2 data-title="swing" className={H2}>A gym your members want to come back to.</h2>
@@ -83,18 +83,18 @@ export default function Gyms() {
         </div>
       </section>
 
-      <section className="bg-sky py-20 lg:py-28">
+      <section className="bg-page py-20 lg:py-28">
         <div className="wrap">
           <h2 className={`${H2} mb-12 max-w-[13ch]`}>Members trust it because it has limits.</h2>
           <div data-land className="grid gap-5 lg:grid-cols-2">
-            <div data-tilt="5" className="rounded-[40px] bg-white p-8 sm:p-10"><h3 className="text-2xl font-extrabold">Your gym sees</h3><ul className="mt-5 space-y-4 text-xl">{SEES.map((x) => <li key={x} className="flex items-center gap-4"><span className="grid size-9 shrink-0 place-items-center rounded-full bg-mint"><Check size={19} strokeWidth={3} aria-hidden="true" /></span>{x}</li>)}</ul></div>
+            <div data-tilt="5" className="rounded-[40px] bg-white p-8 sm:p-10"><h3 className="text-2xl font-extrabold">Your gym sees</h3><ul className="mt-5 space-y-4 text-xl">{SEES.map((x) => <li key={x} className="flex items-center gap-4"><span className="grid size-9 shrink-0 place-items-center rounded-full bg-pale"><Check size={19} strokeWidth={3} aria-hidden="true" /></span>{x}</li>)}</ul></div>
             <div data-tilt="5" className="rounded-[40px] bg-ink p-8 text-white sm:p-10"><h3 className="text-2xl font-extrabold">Your gym never sees</h3><ul className="mt-5 space-y-4 text-xl">{NOT.map((x) => <li key={x} className="flex items-center gap-4"><span className="grid size-9 shrink-0 place-items-center rounded-full bg-white/15"><X size={19} strokeWidth={3} aria-hidden="true" /></span>{x}</li>)}</ul></div>
           </div>
         </div>
       </section>
 
-      <Ribbon className="bg-ink text-sun" words={['Stronger together', 'Train with your gym, not beside it']} />
-      <section className="bg-lemon py-24 text-center lg:py-32">
+      <Ribbon className="bg-ink text-pale" words={['Stronger together', 'Train with your gym, not beside it']} />
+      <section className="bg-lav py-24 text-center lg:py-32">
         <div className="wrap"><h2 data-title="weigh" className="display mx-auto max-w-[12ch] text-[clamp(3.25rem,8vw,7.5rem)]">Open tomorrow without the register.</h2><div className="mt-10 flex justify-center"><Action /></div></div>
       </section>
     </PageShell>

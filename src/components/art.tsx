@@ -13,14 +13,14 @@ export function Avatar({ id, size = 40, ring }: { id: string; size?: number; rin
         {style === 1 && <path d="M13 34c0-30 38-30 38 0v22H13z" fill={hair} />}
         {style === 2 && <circle cx="32" cy="24" r="19" fill={hair} />}
         {style === 3 && <circle cx="32" cy="9" r="8" fill={hair} />}
-        <path d="M10 66c2-18 42-18 44 0z" fill="#12121a" />
+        <path d="M10 66c2-18 42-18 44 0z" fill="#1b1826" />
         <rect x="27" y="38" width="10" height="11" rx="4" fill={skin} />
         <circle cx="32" cy="29" r="13" fill={skin} />
         {style === 0 && <path d="M19 28c-2-20 28-20 26 0-3-7-6-8-13-8s-10 1-13 8z" fill={hair} />}
         {(style === 1 || style === 3) && <path d="M19 27c1-17 25-17 26 0-9 0-17-3-20-8-1 4-3 7-6 8z" fill={hair} />}
         {style === 4 && <path d="M19 26c0-18 30-16 26 2-2-8-4-7-9-9-6 3-12 1-17 7z" fill={hair} />}
-        <circle cx="27" cy="30" r="1.7" fill="#12121a" /><circle cx="37" cy="30" r="1.7" fill="#12121a" />
-        <path d="M28 35q4 3 8 0" stroke="#12121a" strokeWidth="1.6" fill="none" strokeLinecap="round" />
+        <circle cx="27" cy="30" r="1.7" fill="#1b1826" /><circle cx="37" cy="30" r="1.7" fill="#1b1826" />
+        <path d="M28 35q4 3 8 0" stroke="#1b1826" strokeWidth="1.6" fill="none" strokeLinecap="round" />
       </g>
     </svg>
   )
@@ -34,9 +34,9 @@ export const Faces = ({ ids, more, size = 32 }: { ids: string[]; more?: number; 
 )
 
 const PAINT: Record<string, [string, string, string]> = {
-  orange: ['#ffd27a', '#ff9d1c', '#b85a00'], slate: ['#8b95a1', '#4a535e', '#1f242b'], mauve: ['#e6d8e4', '#a890a6', '#5f4b60'],
-  stone: ['#c4bbb4', '#7d726c', '#3f3734'], yellow: ['#fff6a0', '#ffd91f', '#b48e00'], cream: ['#fff1e6', '#f2c9ac', '#b98564'],
-  teal: ['#a5cfc4', '#4f857b', '#234942'], violet: ['#ded3ff', '#9a7cf5', '#4f33b0'], pink: ['#ffd9fa', '#ff8aee', '#b23aa2'],
+  orange: ['#e6dcff', '#b7a0fb', '#5b3fc4'], slate: ['#8b95a1', '#4a535e', '#1f242b'], mauve: ['#e6d8e4', '#a890a6', '#5f4b60'],
+  stone: ['#c4bbb4', '#7d726c', '#3f3734'], yellow: ['#f6f2ff', '#d9ccfd', '#8f78d6'], cream: ['#fff1e6', '#f2c9ac', '#b98564'],
+  teal: ['#5b5470', '#2e2840', '#120f19'], violet: ['#ded3ff', '#8f6bff', '#4f33b0'], pink: ['#efe8ff', '#c7b3ff', '#6a48dd'],
 }
 
 export type Kind = 'ring' | 'ball' | 'block' | 'bell' | 'dumbbell' | 'bowl'
@@ -72,10 +72,10 @@ export const Cluster = ({ scale = 1 }: { scale?: number }) => (
 /** Artwork used in feed posts that have no uploaded photo. */
 export const PostArt = ({ n }: { n: number }) => {
   const set = [
-    { bg: 'bg-sun', items: [['bell', 'slate', 130], ['ball', 'cream', 70], ['ring', 'yellow', 90]] },
+    { bg: 'bg-pale', items: [['bell', 'slate', 130], ['ball', 'cream', 70], ['ring', 'yellow', 90]] },
     { bg: 'bg-lav', items: [['dumbbell', 'slate', 170], ['ball', 'pink', 60], ['block', 'cream', 80]] },
-    { bg: 'bg-sky', items: [['bowl', 'cream', 130], ['ball', 'teal', 70], ['ring', 'violet', 80]] },
-    { bg: 'bg-rose', items: [['ring', 'orange', 130], ['dumbbell', 'violet', 110], ['ball', 'yellow', 50]] },
+    { bg: 'bg-page', items: [['bowl', 'cream', 130], ['ball', 'teal', 70], ['ring', 'violet', 80]] },
+    { bg: 'bg-pale', items: [['ring', 'orange', 130], ['dumbbell', 'violet', 110], ['ball', 'yellow', 50]] },
   ][n % 4] as { bg: string; items: [Kind, string, number][] }
   return (
     <div className={`${set.bg} flex h-56 items-center justify-center gap-2 overflow-hidden rounded-3xl`}>

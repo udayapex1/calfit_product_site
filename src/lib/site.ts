@@ -16,8 +16,8 @@ export const stores = [
   { id: 'apple', platform: 'iPhone', name: 'App Store', by: '', url: '' }, // https://apps.apple.com/app/...
 ] satisfies readonly { id: string; platform: string; name: string; by: string; url: string }[]
 
-/** Deep link into the interactive demo, e.g. demo('/workout'). */
-export const demo = (path = '/app') => `/demo.html#${path}`
+/** The page with the real app on sample data (public/app, built from calfit-code). */
+export const demo = () => '/try'
 
 export const nav = [
   ['/gyms', 'For gyms'],

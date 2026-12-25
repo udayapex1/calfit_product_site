@@ -45,9 +45,9 @@ export function Widgets({ phase }: { phase: Phase }) {
       </div>
       <div className="hw-card hw-badge">
         <svg viewBox="0 0 160 160" fill="none" strokeWidth="14.5">
-          <circle cx="80" cy="68.5" r="41.5" stroke="#e9e4f8" />
-          <circle className="hw-arc" cx="80" cy="68.5" r="41.5" stroke="#12121a" strokeLinecap="round" pathLength={GOAL} transform="rotate(-90 80 68.5)" />
-          <circle className="hw-dot" cx="80" cy="27" r="9.8" fill="#9a7cf5" stroke="#fff" strokeWidth="2.6" />
+          <circle cx="80" cy="68.5" r="41.5" stroke="#ece7ef" />
+          <circle className="hw-arc" cx="80" cy="68.5" r="41.5" stroke="#1b1826" strokeLinecap="round" pathLength={GOAL} transform="rotate(-90 80 68.5)" />
+          <circle className="hw-dot" cx="80" cy="27" r="9.8" fill="#6a48dd" stroke="#fff" strokeWidth="2.6" />
         </svg>
         <b className="hw-mid"><Swap done={done} a="11" b="12" /></b>
         <b className="hw-left"><Swap done={done} a="3" b="2" /> more days to badge</b>
@@ -62,8 +62,8 @@ const HomeScreen = ({ phase }: { phase: Phase }) => (
     <div className="absolute left-1/2 top-[17px] z-10 h-6 w-20 -translate-x-1/2 rounded-full bg-ink" />
     <div className="flex aspect-[262/465] flex-col overflow-hidden rounded-[38px] bg-page px-[4.5%] pb-[4.5%] pt-14">
       <Widgets phase={phase} />
-      <div className="mt-[8%] grid grid-cols-4 gap-[6%] px-[5%]">{['bg-sky', 'bg-white', 'bg-rose', 'bg-sun'].map((c) => <span key={c} className={`aspect-square rounded-[28%] ${c}`} />)}</div>
-      <div className="mt-auto grid grid-cols-4 gap-[6%] rounded-[28px] bg-white/60 p-[5%]">{['bg-mint', 'bg-ink', 'bg-lemon', 'bg-sky'].map((c) => <span key={c} className={`aspect-square rounded-[28%] ${c}`} />)}</div>
+      <div className="mt-[8%] grid grid-cols-4 gap-[6%] px-[5%]">{['bg-page', 'bg-white', 'bg-pale', 'bg-pale'].map((c) => <span key={c} className={`aspect-square rounded-[28%] ${c}`} />)}</div>
+      <div className="mt-auto grid grid-cols-4 gap-[6%] rounded-[28px] bg-white/60 p-[5%]">{['bg-pale', 'bg-ink', 'bg-lav', 'bg-page'].map((c) => <span key={c} className={`aspect-square rounded-[28%] ${c}`} />)}</div>
     </div>
   </div>
 )
