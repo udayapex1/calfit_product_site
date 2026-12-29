@@ -1,7 +1,7 @@
 // One place for the details that differ between now and launch.
 export const site = {
   name: 'Calfit',
-  url: 'url: "https://www.calfit.co.in"', // TODO before launch: your real domain
+   url: "https://www.calfit.co.in", // TODO before launch: your real domain
   legalName: 'Callora',
   email: 'contact@callora.co.in',
 }
