@@ -62,7 +62,7 @@ const HomeScreen = ({ phase }: { phase: Phase }) => (
     <div className="absolute left-1/2 top-[17px] z-10 h-6 w-20 -translate-x-1/2 rounded-full bg-ink" />
     <div className="flex aspect-[262/465] flex-col overflow-hidden rounded-[38px] bg-page px-[4.5%] pb-[4.5%] pt-14">
       <Widgets phase={phase} />
-      <div className="mt-[8%] grid grid-cols-4 gap-[6%] px-[5%]">{['bg-page', 'bg-white', 'bg-pale', 'bg-pale'].map((c) => <span key={c} className={`aspect-square rounded-[28%] ${c}`} />)}</div>
+      <div className="mt-[8%] grid grid-cols-4 gap-[6%] px-[5%]">{['bg-page', 'bg-white', 'bg-pale', 'bg-pale'].map((c, i) => <span key={i} className={`aspect-square rounded-[28%] ${c}`} />)}</div>
       <div className="mt-auto grid grid-cols-4 gap-[6%] rounded-[28px] bg-white/60 p-[5%]">{['bg-pale', 'bg-ink', 'bg-lav', 'bg-page'].map((c) => <span key={c} className={`aspect-square rounded-[28%] ${c}`} />)}</div>
     </div>
   </div>

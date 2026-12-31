@@ -34,11 +34,11 @@ const NOT = ['What members do at other gyms', 'Where members are', 'Their body w
 export default function Gyms() {
   return (
     <PageShell bg="bg-pale">
-      <section data-depth-root className="relative overflow-hidden bg-pale pb-20 pt-14 lg:pb-28 lg:pt-24">
+      <section data-depth-root className="relative overflow-hidden bg-pale pb-32 pt-14 lg:pt-10">
         <div aria-hidden="true" className="absolute -right-16 top-8 max-lg:hidden"><div className="enter-phone"><div data-depth="-60"><div data-spin="50"><Shape kind="dumbbell" color="slate" size={520} rotate={-24} /></div></div></div></div>
         <div aria-hidden="true" className="absolute bottom-10 right-[26rem] max-lg:hidden"><div className="enter-phone"><div data-depth="110"><Shape kind="ring" color="yellow" size={170} /></div></div></div>
         <div className="wrap relative">
-          <Headline text="Put the paper register away." className="max-w-[9ch] text-[clamp(3.25rem,9vw,8.5rem)]" />
+          <Headline text="Put the paper register away." className="max-w-[9ch] text-[clamp(3.25rem,min(9vw,12.5svh),8.5rem)]" />
           <p className="enter mt-7 max-w-[40ch] text-xl leading-relaxed">Check-ins, fees, members, notices and trainer plans, with an app your members actually open every day.</p>
           <div style={{ '--n': 1 } as React.CSSProperties} className="enter mt-9 flex flex-wrap gap-3"><Action /><LinkBtn variant="light" href="#fees">See how it works</LinkBtn></div>
         </div>

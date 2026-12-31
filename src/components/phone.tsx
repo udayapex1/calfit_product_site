@@ -32,12 +32,12 @@ const Week = ({ done = 5, today = 5 }: { done?: number; today?: number }) => (
 )
 
 /** The ink card at the top of home: your streak and this week. */
-export const StreakCard = ({ days = 12, line = '3 homies are in', done = 5, checkedIn = false }: { days?: number; line?: string; done?: number; checkedIn?: boolean }) => (
+export const StreakCard = ({ days = 12, line = '3 are in', done = 5, checkedIn = false }: { days?: number; line?: string; done?: number; checkedIn?: boolean }) => (
   <div className="relative shrink-0 overflow-hidden rounded-[22px] bg-ink p-3.5 text-[#fbf9f5]">
     <span className="absolute -right-8 -top-8 opacity-[.06]"><Mark size={130} color="#fff" dot="#fff" /></span>
     <div className="flex items-center gap-2">
       <b className="text-[38px] font-extrabold leading-none tabular-nums">{days}</b><Db size={24} color="#8f6bff" glow />
-      <div className="min-w-0 flex-1 leading-tight"><p className="text-[14px] font-bold">day streak</p><p className="truncate text-[10.5px] text-[#a9a2bc]">{checkedIn ? 'Done for today' : line}</p></div>
+      <div className="min-w-0 flex-1 leading-tight"><p className="whitespace-nowrap text-[14px] font-bold">day streak</p><p className="truncate text-[10.5px] text-[#a9a2bc]">{checkedIn ? 'Done for today' : line}</p></div>
       {!checkedIn && <span className="rounded-full bg-lav px-2.5 py-1 text-[10.5px] font-bold text-ink">Check in</span>}
     </div>
     <div className="mt-3"><Week done={checkedIn ? done + 1 : done} /></div>
@@ -83,7 +83,7 @@ export const CircleScreen = ({ inToday = 3, streak = 9 }: { inToday?: number; st
     <Head><p className="flex-1 text-[19px] font-extrabold tracking-tight">Your circle</p><Plus size={19} /></Head>
     <div className="relative mx-auto mt-3 size-[208px] shrink-0">
       <svg viewBox="0 0 208 208" className="absolute inset-0 -rotate-90"><circle cx="104" cy="104" r="78" fill="none" stroke="#f0ebf8" strokeWidth="14" /><circle cx="104" cy="104" r="64" fill="none" stroke="#6b6678" strokeOpacity=".35" strokeWidth="3" strokeDasharray="1 6" /><circle cx="104" cy="104" r="78" fill="none" stroke="#b7a0fb" strokeWidth="14" strokeLinecap="round" strokeDasharray={`${(len * inToday) / n} ${len}`} className="transition-[stroke-dasharray] duration-700" /></svg>
-      {people.map((p, i) => { const a = (i * 2 * Math.PI) / n, x = 104 + 78 * Math.sin(a), y = 104 - 78 * Math.cos(a), here = i < inToday
+      {people.map((p, i) => { const a = (i * 2 * Math.PI) / n, x = Math.round(104 + 78 * Math.sin(a)), y = Math.round(104 - 78 * Math.cos(a)), here = i < inToday
         return <span key={p} className={`absolute -ml-[17px] -mt-[17px] rounded-full border-[2.5px] bg-app transition-[border-color,opacity,scale] duration-500 ${here ? 'scale-100 border-app' : 'scale-90 border-line opacity-45 grayscale'}`} style={{ left: x, top: y }}><Avatar id={p} size={30} /></span> })}
       <div className="absolute inset-0 grid place-items-center text-center"><div><span className="flex justify-center"><Db size={28} /></span><b className="block text-[44px] font-extrabold leading-none tabular-nums">{full ? streak + 1 : streak}</b><span className="text-[11px] font-bold text-mute">homie streak</span></div></div>
     </div>
@@ -92,7 +92,7 @@ export const CircleScreen = ({ inToday = 3, streak = 9 }: { inToday?: number; st
   </>
 }
 
-const BOARD = [['maya', 'Maya', 40], ['priya', 'Priya', 31], ['alex', 'You', 29], ['marcus', 'Marcus', 22], ['jo', 'Jo', 18]] as const
+const BOARD = [['maya', 'Maya', 21], ['priya', 'Priya', 15], ['alex', 'You', 13], ['marcus', 'Marcus', 9], ['jo', 'Jo', 6]] as const
 
 export const SCREENS: Record<ScreenName, ReactNode> = {
   home: <>

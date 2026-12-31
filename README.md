@@ -4,11 +4,11 @@ Product site for Calfit, built with Next.js (App Router), Tailwind CSS, Framer M
 
 | Page | What it shows |
 | --- | --- |
-| `/` | Throwable weights, brand film, scroll tour, live score calculator, trainer and gym views |
+| `/` | Hold-to-check-in 3D ring, one evening told by a clock, working demos, a front desk you can drag, brand film |
 | `/features` | Working versions of the main app features |
 | `/gyms` | For gym owners: fee book, QR check-in, setup, what a gym can see |
 | `/design` | Logo, palette, type, shapes, screens, motion and posters |
-| `/privacy` | Privacy policy |
+| `/privacy` | Privacy policy. The text is `src/content/privacy.md`: edit that file, the page lays it out |
 | `/terms` | Terms of service |
 | `/delete-account` | Account deletion steps, for the store listings |
 | `/try` | The real app (`public/app`) in a phone frame, on sample data |

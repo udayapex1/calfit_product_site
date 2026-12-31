@@ -137,13 +137,13 @@ export function CheckInDemo() {
 type Board = 'streak' | 'str' | 'vol' | 'cons'
 const BOARDS: [Board, string][] = [['streak', 'Streak'], ['str', 'Strength'], ['vol', 'Volume'], ['cons', 'Check-ins']]
 const PEOPLE: Record<string, { name: string; gym: string; v: Record<Board, number> }> = {
-  maya: { name: 'Maya', gym: 'Northside Strength', v: { streak: 40, str: 412.6, vol: 21.4, cons: 22 } },
-  priya: { name: 'Priya', gym: 'Northside Strength', v: { streak: 31, str: 356.2, vol: 17.1, cons: 21 } },
-  alex: { name: 'You', gym: 'Northside Strength', v: { streak: 29, str: 371.8, vol: 15.2, cons: 19 } },
-  marcus: { name: 'Marcus', gym: 'Northside Strength', v: { streak: 22, str: 398.4, vol: 24.9, cons: 17 } },
-  jo: { name: 'Jo', gym: 'Harbour Fitness Co.', v: { streak: 18, str: 301.5, vol: 9.8, cons: 16 } },
-  nina: { name: 'Nina', gym: 'Downtown Athletic', v: { streak: 44, str: 420.1, vol: 18.3, cons: 23 } },
-  diego: { name: 'Diego', gym: 'Northside Strength', v: { streak: 6, str: 288.7, vol: 12.6, cons: 9 } },
+  maya: { name: 'Maya', gym: 'Northside Strength', v: { streak: 21, str: 412.6, vol: 21.4, cons: 22 } },
+  priya: { name: 'Priya', gym: 'Northside Strength', v: { streak: 15, str: 356.2, vol: 17.1, cons: 21 } },
+  alex: { name: 'You', gym: 'Northside Strength', v: { streak: 13, str: 371.8, vol: 15.2, cons: 19 } },
+  marcus: { name: 'Marcus', gym: 'Northside Strength', v: { streak: 9, str: 398.4, vol: 24.9, cons: 17 } },
+  jo: { name: 'Jo', gym: 'Harbour Fitness Co.', v: { streak: 6, str: 301.5, vol: 9.8, cons: 16 } },
+  nina: { name: 'Nina', gym: 'Downtown Athletic', v: { streak: 24, str: 420.1, vol: 18.3, cons: 23 } },
+  diego: { name: 'Diego', gym: 'Northside Strength', v: { streak: 4, str: 288.7, vol: 12.6, cons: 9 } },
 }
 const SCOPE = { gym: ['maya', 'priya', 'alex', 'marcus', 'diego'], city: Object.keys(PEOPLE), friends: ['alex', 'priya', 'jo', 'diego'] }
 const ord = (n: number) => n + (['th', 'st', 'nd', 'rd'][n % 10 > 3 || ~~(n / 10) === 1 ? 0 : n % 10])

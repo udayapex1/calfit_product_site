@@ -6,12 +6,12 @@ import type { ReactNode } from 'react'
 const ITEMS: [string, ReactNode][] = [
   ['How do I join my gym?', 'Enter the code from your gym’s front desk. You join your gym’s community straight away.'],
   ['How do I check in?', 'Hold the centre button and scan the code on your gym’s front desk screen, or tap your phone on the gym tag. One check-in a day counts.'],
-  ['Does Calfit use my location?', 'No. Check-in works with the code or the tag at your gym, so the app never asks for your location.'],
+  ['Does Calfit use my location?', 'Only if you check in by location, and only at that moment, to confirm you are at the gym. We keep your distance from the gym, never where you were. You can scan the gym’s code instead.'],
   ['Who can see my workouts and body weight?', 'Only you. Workouts are private, and your body weight is never shown to anyone. Boards show your strength points, not your weight.'],
   ['What happens to my photos and videos?', 'Photos and videos in stories and chats disappear after 24 hours. You can save your own photos to your phone before then. Videos are never saved.'],
   ['Can I pay my gym fees in the app?', 'No. You pay your gym the way you do now. The app shows your plan, your last payment and when it runs out.'],
   ['Who can use it?', 'Anyone aged 18 or over whose gym uses Calfit.'],
-  ['How do I delete my account?', <>Send us one email from the address you use with Calfit. <Link href="/delete-account" className="font-bold underline underline-offset-4">Here are the steps</Link>.</>],
+  ['How do I delete my account?', <>In the app, open Profile, tap the settings icon, then Delete account. Your personal data goes at once. <Link href="/delete-account" className="font-bold underline underline-offset-4">Here are the steps</Link>.</>],
 ]
 
 export const Faq = () => (

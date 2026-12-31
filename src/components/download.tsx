@@ -37,7 +37,7 @@ function Installer({ phase, screen }: { phase: Phase; screen: ScreenName }) {
   return (
     <PhoneFrame label="Calfit installing and opening on a phone">
       <div className="absolute inset-0 bg-page">
-        <div className="absolute inset-x-6 top-16 grid grid-cols-4 gap-3">{['bg-page', 'bg-white', 'bg-pale', 'bg-pale'].map((c) => <span key={c} className={`aspect-square rounded-2xl ${c}`} />)}</div>
+        <div className="absolute inset-x-6 top-16 grid grid-cols-4 gap-3">{['bg-page', 'bg-white', 'bg-pale', 'bg-pale'].map((c, i) => <span key={i} className={`aspect-square rounded-2xl ${c}`} />)}</div>
         <motion.div className="absolute size-32 rounded-[34px] bg-lav shadow-[0_14px_26px_rgba(18,18,26,.2)]" style={{ left: ICON.x - 64, top: ICON.y - 64 }} animate={phase === 'open' ? { scale: [1, 1.18, 0.93, 1] } : { scale: 1 }} transition={{ duration: 0.4 }}>
           <svg viewBox="0 0 100 100" className="size-full p-3">
             <path d={RING} transform="rotate(4 50 52)" fill="none" stroke="#1b1826" strokeOpacity=".16" strokeWidth="17" strokeLinecap="round" />

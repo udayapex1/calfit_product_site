@@ -79,8 +79,6 @@ details::details-content { height: 0; overflow: clip; transition: height .45s cu
 details[open]::details-content { height: auto; }
 
 @supports (animation-timeline: view()) { .word-rise { animation: word-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; } @keyframes word-rise { from { transform: translateY(70%) scale(.9); } } }
-.read-bar { transform-origin: 0 50%; transform: scaleX(0); }
-@supports (animation-timeline: scroll()) { .read-bar { animation: read-bar linear both; animation-timeline: scroll(); } @keyframes read-bar { to { transform: none; } } }
 
 /*
  * Logo motion. Base styles are always the finished logo and keyframes only say where it starts,
@@ -182,5 +180,55 @@ details[open]::details-content { height: auto; }
   .legal strong { font-weight: 800; }
   .legal a { font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
   .legal a:hover { text-decoration-thickness: 2px; }
-  .legal .box { border-radius: 36px; background: #fff; padding: clamp(1.5rem, 4vw, 2.25rem); }
+  .legal > :is(p, ul) { max-width: 68ch; }
+  .legal h3 { font-size: 1.5rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.2; }
+  .legal > * + h3 { margin-top: 2.25rem; }
+  .legal table { width: 100%; margin-block: 1.5rem; border-collapse: collapse; font-size: 1.0625rem; line-height: 1.5; text-align: left; }
+  .legal thead th { padding: .9rem 1.25rem; background: var(--color-ink); color: #fff; font-weight: 800; }
+  .legal thead th:first-child { border-radius: 24px 0 0 0; } .legal thead th:last-child { border-radius: 0 24px 0 0; }
+  .legal tbody :is(th, td) { padding: 1rem 1.25rem; vertical-align: top; background: var(--color-page); }
+  .legal tbody th { width: 34%; font-weight: 700; }
+  .legal tbody tr + tr > * { border-top: 2px solid var(--color-app); }
+  .legal tbody tr:last-child > :first-child { border-radius: 0 0 0 24px; } .legal tbody tr:last-child > :last-child { border-radius: 0 0 24px 0; }
+  @media (max-width: 47.99rem) {
+    .legal :is(table, tbody, tr, th, td) { display: block; }
+    .legal thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .legal tbody tr { padding: 1.1rem 1.25rem; border-radius: 24px; background: var(--color-page); }
+    .legal tbody tr + tr { margin-top: .6rem; }
+    .legal tbody tr > :is(th, td) { width: auto; padding: 0; border: 0; background: none; }
+    .legal tbody th { font-size: 1.2rem; font-weight: 800; }
+    .legal td::before { content: attr(data-label); display: block; margin-top: .6rem; font-size: .9rem; font-weight: 700; color: var(--color-mute); }
+  }
 }
+
+/* opening: hold the ring to check in (hold.tsx) */
+.hold { --d: min(130vw, 64svh); --cx: 50%; --cy: 28%; }
+@media (min-width: 64rem) { .hold { --d: min(82vw, 128svh); --cx: 74%; --cy: 47%; } }
+.hold-ring { width: var(--d); aspect-ratio: 1; left: var(--cx); top: var(--cy); translate: -50% -50%; }
+.hold-night { clip-path: circle(0 at var(--cx) var(--cy)); transition: clip-path .9s cubic-bezier(.6, 0, .2, 1); }
+.hold[data-in] .hold-night { clip-path: circle(150vmax at var(--cx) var(--cy)); }
+.hold-btn { -webkit-touch-callout: none; touch-action: pan-y; }
+.hold-label { font-size: clamp(1.05rem, calc(var(--d) * .034), 1.9rem); font-weight: 800; line-height: 1.05; letter-spacing: -.02em; transform: scale(calc(1 - var(--charge, 0) * .35)); opacity: calc(1 - var(--charge, 0)); }
+.hold-line { animation: hold-line .7s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--n) * .07s); }
+@keyframes hold-line { from { transform: translateY(105%); } }
+
+/* the dock is always there, so the page ends above it */
+.dock { bottom: max(14px, env(safe-area-inset-bottom)); }
+/* while reading down, the bar drops away and leaves the button with its progress ring */
+.dock-bar { transition: transform .45s cubic-bezier(.3, 1.1, .4, 1), visibility .45s; }
+.dock-ring { transition: transform .45s cubic-bezier(.3, 1.1, .4, 1), scale .2s; }
+html[data-nav='down'] .dock:not(:hover, :has(:focus-visible)) { pointer-events: none; }
+html[data-nav='down'] .dock:not(:hover, :has(:focus-visible)) .dock-bar { transform: translateY(150%); }
+html[data-nav='down'] .dock:not(:hover, :has(:focus-visible)) .dock-ring { transform: translateY(36px); pointer-events: auto; }
+
+/* one evening: clock behind, phone in front, words beside it (evening.tsx) */
+.evening-clock { top: 76px; font-size: 36vw; letter-spacing: 0; }
+.evening-phone { top: calc(76px + 20vw); --s: min(.72, calc((100svh - 76px - 20vw - 330px) / 580px)); transform: translateX(-50%) scale(var(--s)); transform-origin: 50% 0; }
+.evening-text { position: absolute; bottom: 0; inset-inline: clamp(1.25rem, 4vw, 3rem); }
+@media (min-width: 64rem) {
+  .evening-clock { top: 35%; translate: 0 -50%; font-size: min(33vw, 62svh); }
+  .evening-phone { top: 47%; transform: translate(-50%, -50%) scale(min(1.12, calc((100svh - 150px) / 580px))); transform-origin: 50% 50%; }
+  .evening-text { inset-inline: clamp(1.25rem, 4vw, 3rem) auto; bottom: 110px; width: 25%; }
+  .evening-right { inset-inline: auto clamp(1.25rem, 4vw, 3rem); }
+}
+@media (min-width: 64rem) { .desk-front { clip-path: inset(0 calc(100% - var(--x)) 0 0); } }

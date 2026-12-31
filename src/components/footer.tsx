@@ -19,6 +19,6 @@ export const Footer = () => (
       <p>© 2026 {site.legalName}</p>
       <p>People, gyms and numbers shown here are fictional demo data.</p>
     </div>
-    <div aria-hidden="true" className="mt-6 flex h-[21vw] justify-center overflow-hidden text-[31vw] leading-none text-white"><span className="word-rise"><Wordmark size="31vw" color="#b7a0fb" /></span></div>
+    <div aria-hidden="true" className="mt-6 mb-24 flex h-[27vw] justify-center overflow-hidden text-[31vw] leading-none text-white"><span className="word-rise"><Wordmark size="31vw" color="#b7a0fb" /></span></div>
   </footer>
 )

@@ -1,87 +1,33 @@
+import { Building2, EyeOff, KeyRound, MapPin, Timer, Trash2 } from 'lucide-react'
 import type { Metadata } from 'next'
-import { Legal, type Section } from '@/components/legal'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { Legal } from '@/components/legal'
+import { inline, Markdown, parts } from '@/lib/markdown'
 
-export const metadata: Metadata = { title: 'Privacy Policy', description: 'What information the CALFIT app collects, why, and what you can do about it.' }
+export const metadata: Metadata = { title: 'Privacy Policy', description: 'What information the CALFIT app and gym dashboard collect, why, who can see it, how long we keep it, and what you can do about it.' }
 
-const SECTIONS: Section[] = [
-  ['information-we-collect', '1. Information we collect', <>
-<ul>
-  <li><strong>Google account:</strong> when you sign in with Google we receive your name, email address and a Google account ID. We do not receive your Google password.</li>
-  <li><strong>Profile:</strong> the name, username and date of birth you enter. We use your date of birth to check your age.</li>
-  <li><strong>Phone number (optional):</strong> if you choose to add and verify one, so your gym can find your membership.</li>
-  <li><strong>Gym activity:</strong> the gyms you join and your role there (member, trainer or owner), check-ins, membership fees and payments recorded by your gym, and workout and diet plans your trainer shares with you.</li>
-  <li><strong>Check-in location:</strong> when you check in, the app reads your phone's location once to confirm you are near the gym. We keep only the distance from the gym, not your coordinates. The app does not track your location in the background.</li>
-  <li><strong>Camera:</strong> used only to scan the gym's check-in QR code. We do not take or store photos.</li>
-  <li><strong>Device and sign-in data:</strong> your device name and type, IP address, and the times you sign in. We use them to keep your account secure.</li>
-  <li><strong>Notifications:</strong> if you turn on notifications, a push token for your phone so we can send gym updates and reminders.</li>
-</ul>
-</>],
-  ['information-gym-owners-add', '2. Information gym owners add', <>
-<p>A gym owner can add members to their gym, for example by importing a list of names and phone numbers, and can record fees and payments. The gym is responsible for the information it adds and for having a reason to add it. If a gym added you and you want that information removed, ask the gym or write to us.</p>
-</>],
-  ['how-we-use-your-information', '3. How we use your information', <>
-<ul>
-  <li>To create and run your account and sign you in.</li>
-  <li>To let you check in, see your fees and receive plans from your gym.</li>
-  <li>To let your gym's owner and trainers see the information they need to run the gym, such as your name, check-ins and fees.</li>
-  <li>To send notifications and reminders you have turned on.</li>
-  <li>To keep CALFIT secure and to prevent misuse.</li>
-  <li>To meet legal obligations.</li>
-</ul>
-<p>We do not sell your personal data, and we do not use it for advertising.</p>
-</>],
-  ['who-can-see-your-information', '4. Who can see your information', <>
-<ul>
-  <li><strong>Your gym:</strong> the owner and trainers of a gym you join can see your name, check-ins, fees and plans at that gym. They cannot see your activity at other gyms.</li>
-  <li><strong>Service providers</strong> who help us run CALFIT, only for that purpose:
-    <ul>
-      <li>Google, for sign-in.</li>
-      <li>Render, for our servers and database.</li>
-      <li>Expo, for push notifications.</li>
-      <li>An SMS provider, for phone verification codes, when that feature is on.</li>
-    </ul>
-  </li>
-  <li><strong>The law:</strong> we may share information if the law requires it, or to protect the safety of our users.</li>
-</ul>
-<p>Our servers may be located outside India. We take reasonable steps to keep your data protected wherever it is stored.</p>
-</>],
-  ['how-long-we-keep-it', '5. How long we keep it', <>
-<p>We keep your information while your account is active. If you delete your account, we delete or anonymise your personal data within 30 days. We may keep some records longer where the law requires it, for example payment records, or where we need them to resolve a dispute.</p>
-</>],
-  ['your-rights', '6. Your rights', <>
-<p>Under India's Digital Personal Data Protection Act, 2023, you can:</p>
-<ul>
-  <li>ask for a summary of the personal data we hold about you;</li>
-  <li>correct or update it (most of it you can edit in the app);</li>
-  <li>ask us to delete your account and data;</li>
-  <li>withdraw consent, for example by turning off notifications or removing your phone number;</li>
-  <li>raise a complaint with us, and if you are not satisfied, with the Data Protection Board of India.</li>
-</ul>
-<p>To do any of this, email <a href="mailto:contact@callora.co.in">contact@callora.co.in</a> from the email address you sign in with. We reply within 30 days.</p>
-</>],
-  ['deleting-your-account', '7. Deleting your account', <>
-<p>To delete your account and data, email <a href="mailto:contact@callora.co.in?subject=Delete%20my%20CALFIT%20account">contact@callora.co.in</a> with the subject "Delete my CALFIT account", from the email address you sign in with. You can also remove the app's access in your Google account settings at any time.</p>
-</>],
-  ['age', '8. Age', <>
-<p>CALFIT is currently for people aged 18 and over. We do not knowingly collect data from anyone younger. If you believe a child has signed up, write to us and we will delete the account.</p>
-</>],
-  ['security', '9. Security', <>
-<p>We use encrypted connections (HTTPS), store sign-in tokens and verification codes only as secure hashes, and limit who can access data. No system is perfectly secure, but we work to protect your information and will tell you if a breach affects you, as the law requires.</p>
-</>],
-  ['changes-to-this-policy', '10. Changes to this policy', <>
-<p>If we change this policy, we update the date at the top. If a change is important, we will tell you in the app before it applies.</p>
-</>],
-  ['contact-and-grievances', '11. Contact and grievances', <>
-<p>Callora, India<br />Email: <a href="mailto:contact@callora.co.in">contact@callora.co.in</a></p>
-</>],
-]
+// The policy itself is src/content/privacy.md. Edit it there; this page only lays it out.
+const { lead, sections } = parts(readFileSync(join(process.cwd(), 'src/content/privacy.md'), 'utf8'))
+const [short, ...rest] = sections
+const goto = Object.fromEntries(rest.map((s) => [s.title.split('.')[0], s.id]))
+const date = lead.match(/Last updated: ([^*]+)/)![0]
+const intro = lead.split('\n').filter((l) => l && !/^#|^\*\*Last/.test(l)).join('\n\n')
+const points = short.body.split('\n').filter((l) => l.startsWith('- ')).map((l) => l.slice(2))
+// one icon and tone per point of "In short", in order
+const TILES = [[KeyRound, 'bg-white'], [MapPin, 'bg-ink text-white'], [Timer, 'bg-lav'], [Building2, 'bg-lav'], [EyeOff, 'bg-white'], [Trash2, 'bg-ink text-white']] as const
 
 export default function Privacy() {
-  return <Legal bg="bg-pale" title="Privacy Policy" date="Last updated: 19 December 2026" sections={SECTIONS} intro={<>
-<p>This policy explains what information the CALFIT app ("CALFIT", "we", "us") collects, why, and what you can do about it. CALFIT is operated by Callora, India. If anything here is unclear, write to <a href="mailto:contact@callora.co.in">contact@callora.co.in</a>.</p>
-
-<div className="box">
-<p><strong>In short:</strong> you sign in with Google. We keep your name, email, date of birth and the gym records that come from using the app. We use your location only at the moment you check in, to confirm you are at the gym, and we do not store where you were. We do not sell your data and we do not show ads.</p>
-</div>
-</>} />
+  return (
+    <Legal bg="bg-pale" title="Privacy Policy" date={date} intro={<Markdown text={intro} goto={goto} />} sections={rest.map((s) => [s.id, s.title, <Markdown key={s.id} text={s.body} goto={goto} />])}
+      extra={
+        <section id={short.id} className="mt-14 lg:mt-20">
+          <h2 className="display text-[clamp(2.25rem,4.5vw,4rem)]">{short.title}</h2>
+          <ul className="mt-7 grid gap-4 md:grid-cols-2 lg:grid-cols-3">{points.map((p, i) => {
+            const [Icon, tone] = TILES[i % TILES.length]
+            return <li key={p} className={`flex flex-col justify-between gap-10 rounded-[36px] p-7 text-lg leading-normal lg:min-h-72 ${tone}`}><Icon size={40} strokeWidth={2} aria-hidden="true" /><p>{inline(p, goto)}</p></li>
+          })}</ul>
+        </section>
+      } />
+  )
 }
