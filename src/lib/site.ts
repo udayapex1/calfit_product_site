@@ -6,7 +6,7 @@ export const site = {
   email: 'contact@callora.co.in',
 }
 
-/** WhatsApp number for gym enquiries: country code and digits only, e.g. '919876543210'. While empty, the buttons open the gym demo. */
+/** WhatsApp number for gym enquiries: country code and digits only, e.g. '919876543210'. While empty, the link beside the demo form is an email link. */
 export const gymWhatsapp: string = ''
 
 /**

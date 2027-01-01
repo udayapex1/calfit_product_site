@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { VerifyQueueDemo } from '@/components/app-features'
 import { Shape } from '@/components/art'
-import { GymAction } from '@/components/gym-action'
+import { BookDemo, GymAction } from '@/components/gym-action'
 import { FeeBook, QrCheckIn } from '@/components/gym-widgets'
 import { Headline } from '@/components/headline'
 import { Rise } from '@/components/motion'
@@ -105,9 +105,7 @@ export default function Gyms() {
       </section>
 
       <Ribbon className="bg-ink text-pale" words={['Stronger together', 'Train with your gym, not beside it']} />
-      <section className="bg-lav py-24 text-center lg:py-32">
-        <div className="wrap"><h2 data-title="weigh" className="display mx-auto max-w-[12ch] text-[clamp(3.25rem,8vw,7.5rem)]">Open tomorrow without the register.</h2><div className="mt-10 flex justify-center"><GymAction /></div></div>
-      </section>
+      <BookDemo title="Open tomorrow without the register." source="gyms" />
     </PageShell>
   )
 }

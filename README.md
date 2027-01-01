@@ -43,6 +43,8 @@ The site follows the app in `../calfit-code`: its colours (ink, cream, lavender,
 
 In `src/lib/site.ts`, set the real domain, add a WhatsApp number for gym enquiries and paste each store link into `stores`. A store with no link shows "Coming soon".
 
+The "Book a demo" form (`src/components/demo-form.tsx`) posts from the browser to `api.calfit.co.in`. The API must have the `demo-requests` route and allow the site's address (CORS), or every send fails.
+
 Prices are in `price` in the same file. Fill in `payContact` with the email or WhatsApp number gym owners should use to pay; until then the pay button uses the general email. The refund and cancellation policy is still to be decided: see the TODO in `src/app/pricing/page.tsx`.
 
 ## Generated files

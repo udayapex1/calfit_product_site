@@ -1,7 +1,7 @@
 import { ArrowRight, Mail, MessageCircle } from 'lucide-react'
 import type { Metadata } from 'next'
 import { Faq, type Question } from '@/components/faq'
-import { GymAction } from '@/components/gym-action'
+import { BookDemo, GymAction } from '@/components/gym-action'
 import { Headline } from '@/components/headline'
 import { PageShell } from '@/components/page-shell'
 import { PriceCards } from '@/components/price-cards'
@@ -79,9 +79,7 @@ export default function Pricing() {
 
       <Faq title="Asked by gym owners." items={QUESTIONS} />
 
-      <section className="bg-lav py-24 text-center lg:py-32">
-        <div className="wrap"><h2 className="display mx-auto max-w-[12ch] text-[clamp(3.25rem,8vw,7.5rem)]">Your first {price.trial} are free.</h2><div className="mt-10 flex justify-center"><GymAction /></div></div>
-      </section>
+      <BookDemo title={`Your first ${price.trial} are free.`} source="pricing" />
     </PageShell>
   )
 }
