@@ -10,6 +10,7 @@ import { PageShell } from '@/components/page-shell'
 import { Plate } from '@/components/phone'
 import { Ribbon } from '@/components/ribbon'
 import { LinkBtn } from '@/components/ui'
+import { price } from '@/lib/site'
 
 export const metadata: Metadata = { title: 'Features', description: 'Check in with a scan or a tap, keep a streak with your circle, climb the Aura boards, take on challenges and share the moment. Try each Calfit feature on the page.' }
 
@@ -122,8 +123,11 @@ export default function Features() {
 
       <section className="on-ink bg-ink py-20 text-white lg:py-24">
         <div className="wrap flex flex-wrap items-end justify-between gap-8">
-          <h2 className="display max-w-[14ch] text-[clamp(2.5rem,5.5vw,5rem)]">Running a gym? There’s a side for you too.</h2>
-          <LinkBtn variant="lav" href="/gyms">See Calfit for gyms<ArrowRight size={19} /></LinkBtn>
+          <div>
+            <h2 className="display max-w-[14ch] text-[clamp(2.5rem,5.5vw,5rem)]">Running a gym? There’s a side for you too.</h2>
+            <p className="mt-5 text-xl leading-relaxed text-white/80">Free for {price.trial}, then {price.month} per gym per month. Members never pay.</p>
+          </div>
+          <div className="flex flex-wrap gap-3"><LinkBtn variant="lav" href="/gyms">See Calfit for gyms<ArrowRight size={19} /></LinkBtn><LinkBtn variant="light" href="/pricing">Pricing</LinkBtn></div>
         </div>
       </section>
       <Closing more={false} />

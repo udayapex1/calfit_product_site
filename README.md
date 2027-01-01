@@ -7,6 +7,7 @@ Product site for Calfit, built with Next.js (App Router), Tailwind CSS, Framer M
 | `/` | Hold-to-check-in 3D ring, one evening told by a clock, working demos, a front desk you can drag, brand film |
 | `/features` | Working versions of the main app features |
 | `/gyms` | For gym owners: fee book, QR check-in, setup, what a gym can see |
+| `/pricing` | For gym owners: trial, monthly and yearly price, what is included, how to pay, questions |
 | `/design` | Logo, palette, type, shapes, screens, motion and posters |
 | `/privacy` | Privacy policy. The text is `src/content/privacy.md`: edit that file, the page lays it out |
 | `/terms` | Terms of service |
@@ -41,6 +42,8 @@ The site follows the app in `../calfit-code`: its colours (ink, cream, lavender,
 ## Before launch
 
 In `src/lib/site.ts`, set the real domain, add a WhatsApp number for gym enquiries and paste each store link into `stores`. A store with no link shows "Coming soon".
+
+Prices are in `price` in the same file. Fill in `payContact` with the email or WhatsApp number gym owners should use to pay; until then the pay button uses the general email. The refund and cancellation policy is still to be decided: see the TODO in `src/app/pricing/page.tsx`.
 
 ## Generated files
 

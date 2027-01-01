@@ -1,6 +1,7 @@
 'use client'
 import { ArrowRight, ChevronsLeftRight } from 'lucide-react'
 import { useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { price } from '@/lib/site'
 import { Phone } from './phone'
 import { ClientList, HourBars } from './roles'
 import { LinkBtn } from './ui'
@@ -30,7 +31,8 @@ export function Desk() {
             <Title>The gym’s side.</Title>
             <p className={`${BIG} text-white/80`}>Who came, who paid and which hours are full, without the paper register.</p>
             <div className="mt-6 max-w-xl"><HourBars /></div>
-            <div className="mt-8"><LinkBtn variant="lav" href="/gyms">Calfit for gyms<ArrowRight size={19} /></LinkBtn></div>
+            <p className="mt-6 text-lg font-bold">Free for {price.trial}, then {price.month} per gym per month.</p>
+            <div className="mt-6 flex flex-wrap gap-3"><LinkBtn variant="lav" href="/gyms">Calfit for gyms<ArrowRight size={19} /></LinkBtn><LinkBtn variant="light" href="/pricing">Pricing</LinkBtn></div>
           </div>
         </div>
         <div className="desk-front bg-lav lg:absolute lg:inset-0 lg:grid lg:grid-cols-2">

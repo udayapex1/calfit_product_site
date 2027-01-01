@@ -1,22 +1,21 @@
-import { ArrowRight, Check, MessageCircle, X } from 'lucide-react'
+import { ArrowRight, Check, X } from 'lucide-react'
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { VerifyQueueDemo } from '@/components/app-features'
 import { Shape } from '@/components/art'
+import { GymAction } from '@/components/gym-action'
 import { FeeBook, QrCheckIn } from '@/components/gym-widgets'
 import { Headline } from '@/components/headline'
 import { Rise } from '@/components/motion'
 import { PageShell } from '@/components/page-shell'
+import { PriceCards } from '@/components/price-cards'
 import { Ribbon } from '@/components/ribbon'
 import { LinkBtn } from '@/components/ui'
-import { gymWhatsapp, site } from '@/lib/site'
+import { price } from '@/lib/site'
 
 export const metadata: Metadata = { title: 'For gyms', description: 'QR check-in, a fee book, member import and trainer plans. Calfit helps gyms run their day without the paper register.' }
 
 const H2 = 'display text-[clamp(2.75rem,6.5vw,6rem)]'
-const chat = gymWhatsapp && `https://wa.me/${gymWhatsapp}?text=${encodeURIComponent('Hi, I run a gym and would like a demo of Calfit.')}`
-const Action = () => chat
-  ? <LinkBtn href={chat}><MessageCircle size={19} />Book a demo on WhatsApp</LinkBtn>
-  : <LinkBtn href={`mailto:${site.email}?subject=${encodeURIComponent('Calfit for my gym')}`}>Ask us for a demo<ArrowRight size={19} /></LinkBtn>
 const STEPS = [
   ['Import your list', 'Bring in the names and phone numbers you already have.', 'bg-lav'],
   ['Add your trainers', 'Choose who gets access. They share workout and diet plans with members.', 'bg-pale'],
@@ -40,7 +39,8 @@ export default function Gyms() {
         <div className="wrap relative">
           <Headline text="Put the paper register away." className="max-w-[9ch] text-[clamp(3.25rem,min(9vw,12.5svh),8.5rem)]" />
           <p className="enter mt-7 max-w-[40ch] text-xl leading-relaxed">Check-ins, fees, members, notices and trainer plans, with an app your members actually open every day.</p>
-          <div style={{ '--n': 1 } as React.CSSProperties} className="enter mt-9 flex flex-wrap gap-3"><Action /><LinkBtn variant="light" href="#fees">See how it works</LinkBtn></div>
+          <div style={{ '--n': 1 } as React.CSSProperties} className="enter mt-9 flex flex-wrap gap-3"><GymAction /><LinkBtn variant="light" href="#fees">See how it works</LinkBtn></div>
+          <p style={{ '--n': 2 } as React.CSSProperties} className="enter mt-6 text-lg font-bold">Free for {price.trial}, then {price.month} per gym per month. <Link href="/pricing" className="underline underline-offset-4">See pricing</Link></p>
         </div>
       </section>
 
@@ -49,7 +49,7 @@ export default function Gyms() {
           <div>
             <h2 className={H2}>Know who hasn’t paid.</h2>
             <p className="mt-6 max-w-[42ch] text-xl leading-relaxed">Record each payment when you receive it. Members see their own fees, so there is less to argue about at the desk. Try it: mark someone paid.</p>
-            <p className="mt-5 max-w-[42ch] text-lg text-mute">Money still goes straight to you. Calfit keeps the record and does not take payments.</p>
+            <p className="mt-5 max-w-[42ch] text-lg text-mute">Members’ money still goes straight to you. Calfit keeps the record and does not take payments from your members.</p>
           </div>
           <FeeBook />
         </div>
@@ -93,9 +93,20 @@ export default function Gyms() {
         </div>
       </section>
 
+      <section id="pricing" className="bg-pale py-20 lg:py-28">
+        <div className="wrap">
+          <div className="mb-12 grid items-end gap-6 lg:grid-cols-[1.4fr_1fr]">
+            <h2 className={`${H2} max-w-[12ch]`}>One price for the whole gym.</h2>
+            <p className="max-w-[44ch] text-xl leading-relaxed">Everything is included, and the price stays the same however many members or trainers you have.</p>
+          </div>
+          <PriceCards />
+          <Link href="/pricing" className="mt-8 inline-flex min-h-11 items-center gap-2 text-lg font-extrabold underline decoration-2 underline-offset-8">What’s included, and how paying works<ArrowRight size={18} /></Link>
+        </div>
+      </section>
+
       <Ribbon className="bg-ink text-pale" words={['Stronger together', 'Train with your gym, not beside it']} />
       <section className="bg-lav py-24 text-center lg:py-32">
-        <div className="wrap"><h2 data-title="weigh" className="display mx-auto max-w-[12ch] text-[clamp(3.25rem,8vw,7.5rem)]">Open tomorrow without the register.</h2><div className="mt-10 flex justify-center"><Action /></div></div>
+        <div className="wrap"><h2 data-title="weigh" className="display mx-auto max-w-[12ch] text-[clamp(3.25rem,8vw,7.5rem)]">Open tomorrow without the register.</h2><div className="mt-10 flex justify-center"><GymAction /></div></div>
       </section>
     </PageShell>
   )
